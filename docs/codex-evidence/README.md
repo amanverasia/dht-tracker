@@ -52,3 +52,8 @@ The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the probl
 - `npm test`, `go test ./...`, `go vet ./...`, and `npm run build` passed locally. The HTTP tests cover the exact feed origin and local-only triggering.
 - Headless Chromium exercised step, reset, autoplay, scenario switching, a 390 px layout, and the standalone file with networking disabled. The lab made zero HTTP requests. An intercepted HTTPS response exercised the Pages feed UI.
 - A real run of `go run ./cmd/dht-tracker -once` reached Mainline DHT: 16 queries, 8 replies and 53 new referrals, with a best shared prefix of 19 bits. Results vary with the network and the random target.
+- `go test -race ./...` also passed. Chromium clicked **Run live lookup** against the local Go server and rendered 11 real replies from 16 queries.
+- The public Pages URL returned HTTP 200 and served a byte-for-byte match of the local build. The release includes standalone HTML and collector archives for macOS (Arm and Intel), Linux (Arm and x86-64), and Windows (x86-64). The actual UDP and browser tests ran on macOS Arm. The remaining binaries were cross-compiled.
+- The feed contract is covered by Go HTTP tests and a browser test with a controlled HTTPS response. A judge-facing EC2 feed has not been provisioned.
+
+[Build commit](https://github.com/amanverasia/dht-tracker/commit/fd0cffa4d012bce694dea2c8b2455abb917ee2e0) · [GitHub Actions](https://github.com/amanverasia/dht-tracker/actions/workflows/pages.yml) · [Pages demo](https://amanverasia.github.io/dht-tracker/) · [Runnable release](https://github.com/amanverasia/dht-tracker/releases/tag/v1.0.0)
