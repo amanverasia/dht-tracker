@@ -3,7 +3,7 @@
 DHT Tracker is a static lookup lab paired with a standalone Go probe for the BitTorrent Mainline DHT.
 
 - `src/engine.js` computes deterministic rounds. `src/scenarios.js` owns synthetic inputs.
-- `src/app.js`, `src/index.html` and `src/styles.css` own the interface.
+- `src/app.js`, `src/index.html` and `src/styles.css` own the interface. The Observatory palettes and settings live in `src/themes.css` and `src/appearance.js`. Keep the licensed fonts embedded in the offline build.
 - `internal/probe` runs bounded read-only UDP lookups using the shared codecs under `internal/bencode` and `internal/krpc`.
 - Run `npm test`, `go test ./...`, `go vet ./...` and `npm run build`. The build writes `dist/index.html` for offline use and static hosting.
 - Keep the lab offline by default. Label simulation and live data clearly. Avoid adding a production Observatory dependency.

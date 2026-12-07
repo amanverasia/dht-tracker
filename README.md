@@ -8,7 +8,7 @@ DHT Tracker shows how a node finds its way through BitTorrent’s distributed ha
 
 ## Run it
 
-**Offline lab.** Download `dht-tracker.html` and open it in a browser. Pick a healthy lookup, a timed-out node, or an empty result. The app runs locally, including the visualization and playback.
+**Offline lab.** Download `dht-tracker.html` and open it in a browser. Pick a healthy lookup, a timed-out node, or an empty result. The app runs locally, including the visualization, playback and typography. **Settings** carries all seven Observatory palettes, a configurable system pair, and editorial or terminal headings.
 
 **Real UDP lookup.** Unpack the collector archive for your platform, keep the executable and `index.html` together, and run the executable. Open `http://127.0.0.1:8090`, choose **Live network**, and select **Run live lookup**. Use `./dht-tracker -once` for a JSON report in the terminal. The collector sends at most 16 read-only `find_node` queries per run. It reports latency, shared prefix length, and referral counts. It discards node addresses and does not persist reports to disk.
 
@@ -54,4 +54,4 @@ The GitHub Pages deployment serves static HTML. A separately hosted collector ca
 
 3. In the deployed lab, open **Live network** and enter the HTTPS endpoint. A judge link can include it directly, for example `?feed=https%3A%2F%2Fdht-feed.example.com%2Fapi%2Flatest` after the Pages URL.
 
-The Estudely DHT Observatory preceded this project. DHT Tracker reuses its bencode and KRPC packages in this repository and runs independently. See the evidence pack for provenance.
+The Estudely DHT Observatory preceded this project. DHT Tracker reuses its bencode and KRPC packages and its appearance system in this repository. The bundled Source Serif 4 and IBM Plex Mono fonts are distributed under the SIL Open Font License. See the evidence pack for provenance.

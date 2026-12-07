@@ -8,71 +8,70 @@
   <!-- STYLES -->
 </head>
 <body data-local="false">
-  <header class="masthead">
-    <div class="wrap bar">
-      <a class="brand" href="./" aria-label="DHT Tracker home"><span class="brand-mark" aria-hidden="true">◎</span> DHT Tracker</a>
-      <nav aria-label="Workspace">
-        <button type="button" data-mode="lab" aria-pressed="true">Lookup lab</button>
-        <button type="button" data-mode="live" aria-pressed="false">Live network</button>
-      </nav>
-      <a class="protocol" href="https://www.bittorrent.org/beps/bep_0005.html">BEP 5 ↗</a>
-    </div>
+  <header class="topbar panel">
+    <h1><span>Mainline</span> DHT Tracker</h1>
+    <nav aria-label="Workspace">
+      <button type="button" data-mode="lab" aria-pressed="true">◯ Ring</button>
+      <button type="button" data-mode="live" aria-pressed="false">▤ Live network</button>
+    </nav>
+    <button type="button" id="open-settings">⚙ Settings</button>
+    <span id="source-state" class="source-state">simulation</span>
   </header>
-  <main class="wrap">
-    <section id="lab">
-      <div class="intro">
-        <div>
-          <p class="eyebrow"><span class="dot"></span> SIMULATED NETWORK</p>
-          <h1>Inside a DHT lookup</h1>
-          <p>See how BitTorrent finds peers, one query at a time.</p>
-        </div>
-        <div class="scenario">
-          <label for="scenario">Scenario</label>
-          <select id="scenario"></select>
-        </div>
-      </div>
-      <p id="scenario-description" class="scenario-description"></p>
 
-      <div class="dashboard">
-        <section class="panel keyspace" aria-labelledby="keyspace-title">
-          <div class="panel-head">
-            <div><h2 id="keyspace-title">Keyspace</h2><p>8-bit teaching model</p></div>
-            <strong id="round" class="round"></strong>
+  <main>
+    <section id="lab" class="instrument" aria-label="Lookup lab">
+      <section class="panel overview" aria-labelledby="overview-heading">
+        <h2 class="label" id="overview-heading">Lookup</h2>
+        <label for="scenario" class="sr-only">Scenario</label>
+        <select id="scenario"></select>
+        <p id="scenario-description"></p>
+        <dl class="readouts">
+          <div><dt>Target</dt><dd id="target"></dd></div>
+          <div><dt>Round</dt><dd id="round"></dd></div>
+          <div><dt>Queries sent</dt><dd id="query-count"></dd></div>
+          <div><dt>Peers found</dt><dd id="peer-count"></dd></div>
+        </dl>
+      </section>
+
+      <section class="keyspace" aria-labelledby="keyspace-title">
+        <h2 id="keyspace-title" class="sr-only">8-bit DHT keyspace</h2>
+        <canvas id="ring" role="img" aria-labelledby="keyspace-title" aria-describedby="ring-caption"></canvas>
+        <p id="ring-caption" class="sr-only">The known-nodes list shows the IDs and XOR distances drawn on the ring.</p>
+        <div class="ring-footer">
+          <div class="controls" aria-label="Round controls">
+            <button id="reset" type="button">Reset</button>
+            <button type="button" id="back" aria-label="Previous round">‹ Back</button>
+            <button type="button" id="play" class="primary">▶ Play</button>
+            <button type="button" id="next" aria-label="Next round">Step ›</button>
           </div>
-          <canvas id="ring" role="img" aria-labelledby="keyspace-title" aria-describedby="ring-caption"></canvas>
-          <p id="ring-caption" class="sr-only">The candidate list contains the same nodes and distances as the ring.</p>
           <div class="legend" aria-label="Keyspace legend">
             <span><i class="swatch target"></i>Target</span><span><i class="swatch queued"></i>Queued</span><span><i class="swatch reply"></i>Replied</span><span><i class="swatch timeout"></i>Timed out</span>
           </div>
-          <div class="controls">
-            <button id="reset" type="button">Reset</button>
-            <div class="steps">
-              <button type="button" id="back" aria-label="Previous round">Back</button>
-              <button type="button" id="play" class="primary">Play</button>
-              <button type="button" id="next" aria-label="Next round">Step</button>
-            </div>
-          </div>
-        </section>
+        </div>
+      </section>
 
-        <aside class="side">
-          <section class="panel candidates" aria-labelledby="candidate-title">
-            <div class="panel-head"><div><h2 id="candidate-title">Known nodes</h2><p>Sorted by XOR distance to <strong id="target"></strong></p></div></div>
-            <div id="nodes"></div>
-          </section>
-          <section class="panel events" aria-labelledby="event-title">
-            <div class="panel-head"><div><h2 id="event-title">Round log</h2><p id="query-count"></p></div><span id="peer-count" class="counter"></span></div>
-            <div id="events" aria-live="polite"></div>
-          </section>
-        </aside>
-      </div>
+      <section class="panel candidates" aria-labelledby="candidate-title">
+        <h2 id="candidate-title" class="label">Known nodes</h2>
+        <p>Closest by XOR distance</p>
+        <div id="nodes"></div>
+      </section>
+
+      <section class="panel rounds" aria-labelledby="rounds-heading">
+        <h2 id="rounds-heading" class="label">Queries by round</h2>
+        <div id="rounds"></div>
+      </section>
+
+      <section class="panel events" aria-labelledby="event-title">
+        <h2 id="event-title" class="label">Round log</h2>
+        <div id="events" aria-live="polite"></div>
+      </section>
     </section>
 
     <section id="live" hidden>
-      <div class="intro">
+      <div class="view-head">
         <div>
-          <p class="eyebrow"><span class="dot"></span> BITTORRENT MAINLINE</p>
-          <h1>Live network</h1>
-          <p>Inspect a real 160-bit <code>find_node</code> lookup and its referral counts.</p>
+          <h2>Live network</h2>
+          <p>Inspect a 160-bit <code>find_node</code> lookup and its referral counts.</p>
         </div>
         <button id="probe" type="button" class="primary" hidden>Run live lookup</button>
       </div>
@@ -85,18 +84,38 @@
               <button type="submit">Load feed</button>
             </div>
           </form>
-          <p>Use an EC2 feed or download the collector to run a live lookup on your machine.</p>
+          <p>Use an HTTPS feed or download the collector to query the DHT from your machine.</p>
         </div>
         <p id="live-status" role="status"></p>
         <div id="live-result"></div>
       </section>
     </section>
-    <footer>
-      <span>DHT Tracker</span>
-      <a href="https://github.com/amanverasia/dht-tracker">Source</a>
-      <a href="https://github.com/amanverasia/dht-tracker/releases/latest">Download</a>
-    </footer>
   </main>
+
+  <footer>
+    <span id="footer-context">8-bit lookup simulation</span> · <a href="https://www.bittorrent.org/beps/bep_0005.html">BEP 5</a> · <a href="https://github.com/amanverasia/dht-tracker">GitHub</a> · <a href="https://github.com/amanverasia/dht-tracker/releases/latest">Download</a>
+  </footer>
+
+  <dialog id="appearance" aria-labelledby="settings-title">
+    <form method="dialog" class="dialog-head">
+      <h2 id="settings-title">Settings</h2>
+      <button type="submit" aria-label="Close settings">×</button>
+    </form>
+    <section class="appearance-section">
+      <h3 class="label" id="theme-heading">Theme</h3>
+      <div class="choices" id="theme-choices" role="group" aria-labelledby="theme-heading"></div>
+      <p>System mode pair</p>
+      <h3 class="label" id="light-heading">Light mode</h3>
+      <div class="choices" id="light-choices" role="group" aria-labelledby="light-heading"></div>
+      <h3 class="label" id="dark-heading">Dark mode</h3>
+      <div class="choices" id="dark-choices" role="group" aria-labelledby="dark-heading"></div>
+    </section>
+    <section class="appearance-section">
+      <h3 class="label" id="font-heading">Typeface</h3>
+      <div class="choices" id="font-choices" role="group" aria-labelledby="font-heading"></div>
+    </section>
+    <p class="active-theme">Active palette <strong id="appearance-active"></strong></p>
+  </dialog>
   <!-- SCRIPTS -->
 </body>
 </html>

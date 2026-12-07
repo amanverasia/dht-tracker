@@ -4,7 +4,6 @@
   const byId = id => document.getElementById(id);
   const hex = byte => byte.toString(16).padStart(2, '0').toUpperCase();
   const statuses = { queued: 'Queued', referrals: 'Replied', peers: 'Peers', timeout: 'Timed out', reply: 'Replied', query_error: 'Query error' };
-  const colors = { queued: '#a1b3c3', referrals: '#7eaeea', peers: '#60e4c1', timeout: '#ffc17d' };
   const select = byId('scenario');
   const canvas = byId('ring');
   const context = canvas.getContext('2d');
@@ -50,6 +49,10 @@
     canvas.width = width * scale;
     canvas.height = height * scale;
     const ctx = context;
+    const theme = getComputedStyle(document.documentElement);
+    const color = name => theme.getPropertyValue('--' + name).trim();
+    const palette = { ink: color('ink'), muted: color('muted'), blue: color('blue'), rust: color('rust'), hair: color('hair') };
+    const mono = color('mono');
     ctx.scale(scale, scale);
     ctx.translate(width / 2, height / 2);
     const radius = Math.min(width, height) * .36;
@@ -57,69 +60,73 @@
       const angle = id / 256 * Math.PI * 2 - Math.PI / 2;
       return [Math.cos(angle) * r, Math.sin(angle) * r];
     };
-    function line(from, to, color) {
-      ctx.strokeStyle = color;
-      ctx.beginPath();
-      ctx.moveTo(...from);
-      ctx.lineTo(...to);
-      ctx.stroke();
-    }
-    function circle(x, y, size, color) {
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(x, y, size, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    function label(text, x, y, color, size = 12) {
-      ctx.fillStyle = color;
-      ctx.font = size + 'px ui-monospace, monospace';
+    function label(text, x, y, ink, size = 11) {
+      ctx.fillStyle = ink;
+      ctx.font = size + 'px ' + mono;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(text, x, y);
     }
-
-    for (const fraction of [.34, .66, 1]) {
-      ctx.strokeStyle = '#2b4554';
+    function stem(id, start, end, ink, weight) {
       ctx.beginPath();
-      ctx.arc(0, 0, radius * fraction, 0, Math.PI * 2);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = weight;
+      ctx.moveTo(...coordinates(id, start));
+      ctx.lineTo(...coordinates(id, end));
       ctx.stroke();
-    }
-    for (let tick = 0; tick < 256; tick += 4) {
-      const major = tick % 64 === 0;
-      line(coordinates(tick, radius + 4), coordinates(tick, radius + (major ? 13 : 8)), major ? '#7793a5' : '#3d5669');
-      if (major) {
-        line([0, 0], coordinates(tick), '#233b49');
-        label(hex(tick), ...coordinates(tick, radius + 23), '#a1b3c3');
-      }
     }
 
     const round = history[position];
-    const clusters = new Map();
-    const radii = new Map();
-    const ordered = [...round.candidates].sort((a, b) => a.id - b.id);
-    for (const node of ordered) {
-      const close = Math.floor(node.id / 16);
-      const stack = clusters.get(close) ?? 0;
-      clusters.set(close, stack + 1);
-      radii.set(node.id, radius - stack * 19);
+    ctx.beginPath();
+    const slices = 256;
+    for (let index = 0; index <= slices; index++) {
+      let intensity = 1.4 + (Math.sin((index % slices) * 2.39) ** 2) * 2.6;
+      for (const node of round.candidates) {
+        const gap = Math.abs(node.id - (index % slices));
+        const distance = Math.min(gap, slices - gap);
+        const amplitude = node.status === 'queued' ? .08 : .15;
+        intensity += Math.max(0, 1 - distance / 8) * radius * amplitude;
+      }
+      const point = coordinates(index, radius + intensity);
+      if (index === 0) ctx.moveTo(...point);
+      else ctx.lineTo(...point);
     }
-    for (const event of round.events) {
-      for (const referral of event.nodes ?? []) {
-        line(coordinates(event.id, radii.get(event.id)), coordinates(referral, radii.get(referral)), '#507b92');
+    for (let index = slices; index >= 0; index--) ctx.lineTo(...coordinates(index));
+    ctx.closePath();
+    ctx.fillStyle = palette.ink;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = palette.ink;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    for (let tick = 0; tick < slices; tick += 8) {
+      stem(tick, radius + 6, radius + (tick % 64 === 0 ? 12 : 9), palette.hair, 1);
+    }
+    for (const round of history.slice(1, position + 1)) {
+      ctx.globalAlpha = round === history[position] ? .72 : .26;
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = palette.blue;
+      for (const event of round.events) {
+        for (const referral of event.nodes ?? []) {
+          ctx.beginPath();
+          ctx.moveTo(...coordinates(event.id));
+          ctx.quadraticCurveTo(0, 0, ...coordinates(referral));
+          ctx.stroke();
+        }
       }
     }
-    for (const node of ordered) {
-      const distance = radii.get(node.id);
-      const [x, y] = coordinates(node.id, distance);
-      circle(x, y, 4, colors[node.status]);
-      label(hex(node.id), ...coordinates(node.id, distance - 10), colors[node.status], 10);
+    ctx.globalAlpha = 1;
+    for (const node of round.candidates) {
+      const ink = node.status === 'queued' ? palette.muted : node.status === 'timeout' ? palette.rust : palette.blue;
+      stem(node.id, radius - (node.status === 'peers' ? 19 : 11), radius - 2, ink, 1.6);
     }
-
-    const [x, y] = coordinates(scenario.target, radius + 5);
-    circle(x, y, 8, '#112f2e');
-    circle(x, y, 4, '#60e4c1');
-    label(hex(scenario.target), 0, -5, '#e7fff7', width > 480 ? 39 : 34);
-    label('TARGET', 0, 26, '#60e4c1', 11);
+    stem(scenario.target, radius - 26, radius + 5, palette.rust, 2.2);
+    label('0x00', 0, -radius - 32, palette.muted);
+    label('0x80', 0, radius + 32, palette.muted);
+    label('TARGET', 0, -8, palette.muted);
+    label('0x' + hex(scenario.target), 0, 15, palette.rust, 18);
   }
 
   function explain(event) {
@@ -133,10 +140,14 @@
   function render() {
     const round = history[position];
     const last = history.length - 1;
-    byId('round').textContent = 'ROUND ' + position + ' / ' + last;
+    byId('round').textContent = position + ' / ' + last;
     byId('target').textContent = '0x' + hex(scenario.target);
-    byId('query-count').textContent = round.queryCount + ' ' + (round.queryCount === 1 ? 'query' : 'queries') + ' sent';
-    byId('peer-count').textContent = round.peers.length + (round.peers.length === 1 ? ' peer' : ' peers');
+    byId('query-count').textContent = round.queryCount;
+    byId('peer-count').textContent = round.peers.length;
+    for (const step of byId('rounds').querySelectorAll('button')) {
+      if (Number(step.value) === position) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+    }
     byId('nodes').replaceChildren(table(['Node', 'XOR distance', 'Status'], round.candidates.map(node => [
       '0x' + hex(node.id), '0x' + hex(node.distance), statuses[node.status],
     ])));
@@ -158,7 +169,7 @@
     byId('back').disabled = position === 0;
     byId('next').disabled = position === last;
     byId('play').disabled = last === 0;
-    byId('play').textContent = timer ? 'Pause' : position === last ? 'Replay' : 'Play';
+    byId('play').textContent = timer ? '❚❚ Pause' : position === last ? '↻ Replay' : '▶ Play';
     draw();
   }
 
@@ -177,6 +188,23 @@
     scenario = dhtScenarios[Number(select.value)];
     history = dhtEngine.simulate(scenario);
     byId('scenario-description').textContent = scenario.description;
+    const steps = history.map((round, index) => {
+      const button = tag('button');
+      button.type = 'button';
+      button.value = index;
+      const queries = round.events.length;
+      button.setAttribute('aria-label', 'Round ' + index + ', ' + queries + (queries === 1 ? ' query' : ' queries'));
+      const bar = tag('span');
+      bar.className = 'round-bar';
+      bar.setAttribute('aria-hidden', 'true');
+      const fill = tag('i');
+      fill.style.height = queries * 5 + 'px';
+      bar.append(fill);
+      button.append(bar, String(index));
+      button.addEventListener('click', () => seek(index));
+      return button;
+    });
+    byId('rounds').replaceChildren(...steps);
     seek(0);
   }
 
@@ -205,7 +233,11 @@
       button.setAttribute('aria-pressed', current);
       byId(button.dataset.mode).hidden = !current;
     }
-    if (name === 'lab' && history) render();
+    const liveView = name === 'live';
+    byId('source-state').textContent = liveView ? 'live feed' : 'simulation';
+    byId('source-state').dataset.live = liveView;
+    byId('footer-context').textContent = liveView ? 'Mainline DHT probe' : '8-bit lookup simulation';
+    if (!liveView && history) render();
   }
 
   for (const button of document.querySelectorAll('[data-mode]')) {
@@ -280,5 +312,7 @@
     mode('live');
     form.requestSubmit();
   }
+  appearance.mount(draw);
   updateScenario();
+  document.fonts.ready.then(draw);
 })();

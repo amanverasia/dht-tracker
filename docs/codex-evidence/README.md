@@ -57,3 +57,10 @@ The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the probl
 - The feed contract is covered by Go HTTP tests and a browser test with a controlled HTTPS response. A judge-facing EC2 feed has not been provisioned.
 
 [Build commit](https://github.com/amanverasia/dht-tracker/commit/fd0cffa4d012bce694dea2c8b2455abb917ee2e0) · [GitHub Actions](https://github.com/amanverasia/dht-tracker/actions/workflows/pages.yml) · [Pages demo](https://amanverasia.github.io/dht-tracker/) · [Runnable release](https://github.com/amanverasia/dht-tracker/releases/tag/v1.0.0)
+
+## Appearance revision · December 7, 2026
+
+- The maintainer asked for the public entry to feel like the existing Observatory. Codex opened the production Stats, Ring and Settings views in a browser, then confirmed the locally available design source against the rendered palettes and loaded fonts.
+- Reused the Observatory’s palette tokens. Bundled Source Serif 4 and IBM Plex Mono under their included OFL licenses. Rebuilt the lookup screen around an ink ring, curved referral chords, and compact panels. The ring and panels read both the chosen palette and the current simulated round.
+- Chromium verified the background token for each of the seven palettes, the configured system-mode pair, saved preferences, both heading treatments, loaded font faces, and no HTTP requests in the offline lab. It also checked a 390 px viewport, round navigation, the timeout scenario, and an intercepted HTTPS feed response.
+- This appearance pass used GPT‑6.2‑Sol at high reasoning effort. The browser inspection, palette checks and screenshots were used to verify the result against the source rather than infer the visual style from repository documentation.
