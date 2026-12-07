@@ -70,3 +70,8 @@ The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the probl
 - The maintainer asked to reuse the private repository’s ring implementation directly. Codex replaced the initial custom drawing routine with the Observatory’s 360-slice geometry, interpolated and animated wave, curved chords, tick marks, and numbered lookup replay. The source was taken from `web/src/lenses/ring.ts` and `ring-math.ts` at `b2a74dc` and adapted to the standalone layout.
 - The adapter maps simulated query IDs onto the original renderer’s slices, reports successful and timed-out hops in order, and supplies a seeded background crawl so the self-contained lab can exercise the wave without an API.
 - Node tests verify angle wrap, interpolation, viewport bounds and deterministic replay input. Offline Chromium exercised stage changes, palette redraw, stable reduced motion, keyboard slice inspection, mobile width, and view switching with no HTTP requests. This work used GPT‑6.2‑Sol at high reasoning effort.
+
+## Feed deployment check · December 7, 2026
+
+- Caddy's default sorting put the original 404 response ahead of the reverse proxy. Codex corrected the setup guide to use mutually exclusive path and fallback routes.
+- A local Caddy process forwarded the Pages origin to the Go feed. The endpoint returned the correct CORS header and a real Mainline report with 9 replies across 16 queries. The fallback returned 404. This was an HTTP loopback test. The EC2 instance, public TLS certificate, and judge-facing feed still need provisioning and verification.

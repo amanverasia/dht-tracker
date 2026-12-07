@@ -44,14 +44,23 @@ The GitHub Pages deployment serves static HTML. A separately hosted collector ca
 
    ```caddyfile
    dht-feed.example.com {
-       @feed path /api/latest
-       reverse_proxy @feed 127.0.0.1:8090
-       respond 404
+       handle /api/latest {
+           reverse_proxy 127.0.0.1:8090
+       }
+       handle {
+           respond 404
+       }
    }
    ```
 
    Allow inbound TCP 443 and the certificate validation traffic required by your TLS setup. Use the Pages **origin** in `-feed-origin`, including the scheme and leaving off the project path. The endpoint serves an aggregate report and returns 503 until the first report is ready.
 
-3. In the deployed lab, open **Live network** and enter the HTTPS endpoint. A judge link can include it directly, for example `?feed=https%3A%2F%2Fdht-feed.example.com%2Fapi%2Flatest` after the Pages URL.
+3. Verify the feed returns HTTP 200 and `Access-Control-Allow-Origin: https://amanverasia.github.io`:
+
+   ```sh
+   curl -fsSi -H 'Origin: https://amanverasia.github.io' https://dht-feed.example.com/api/latest
+   ```
+
+4. In the deployed lab, open **Live network** and enter the HTTPS endpoint. A judge link can include it directly, for example `?feed=https%3A%2F%2Fdht-feed.example.com%2Fapi%2Flatest` after the Pages URL.
 
 The Estudely DHT Observatory preceded this project. DHT Tracker reuses its bencode and KRPC packages, appearance system, and Canvas ring paths in this repository. The 360-slice wave is fed by synthetic crawl activity, and the numbered replay follows the scenario’s actual simulated queries. The bundled Source Serif 4 and IBM Plex Mono fonts are distributed under the SIL Open Font License. See the evidence pack for provenance.
