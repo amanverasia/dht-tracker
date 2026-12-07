@@ -1,0 +1,35 @@
+{
+  "name": "dht-esdy-web",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "npm run typecheck && vite build && node -e \"import('node:fs').then(f=>f.writeFileSync('dist/.gitkeep',''))\"",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "e2e": "playwright test",
+    "lint": "biome lint --error-on-warnings ."
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0"
+  },
+  "dependencies": {
+    "@cosmos.gl/graph": "^3.6.1",
+    "@fontsource-variable/source-serif-4": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@observablehq/plot": "^0.6.19",
+    "i18n-iso-countries": "^7.14.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@playwright/test": "^1.65.1",
+    "@types/topojson-client": "^3.1.5",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

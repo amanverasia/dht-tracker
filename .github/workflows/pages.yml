@@ -30,6 +30,29 @@ jobs:
         with:
           path: dist
 
+  observatory:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: observatory
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: observatory/web/package-lock.json
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: observatory/go.mod
+          cache-dependency-path: observatory/go.sum
+      - run: npm --prefix web ci
+      - run: npm --prefix web test
+      - run: npm --prefix web run build
+      - run: npm --prefix web run check:bundle
+      - run: go test ./...
+      - run: go vet ./...
+
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build

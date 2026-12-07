@@ -87,3 +87,13 @@ The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the probl
 - The maintainer pointed out that the original live view only presented query rows. Codex connected real collector observations to the ported Observatory canvas. The server publishes coarse 360-slice counts and referral chords. The browser draws the observation window and replays the latest lookup, with the event details in a side panel. Queries with no known slice remain in the event panel.
 - The Oracle boot entry waits for the project volume. A test stopped the collector and its dedicated tunnel, then ran the registered command in a clean environment. Both project processes restarted and the original Observatory's process IDs stayed the same.
 - Verified the deployed Pages build in Chromium against the public Oracle feed. The canvas rendered data for 11 replies, 45 referral chords, and 19 active keyspace slices in the checked snapshot. The 390 px layout and offline scenario still ran.
+
+## Full Observatory port · December 7, 2026
+
+- The maintainer asked for the original Graph, Stats, and torrent feed. Codex ported the maintainer’s Go collector and Vite frontend from Observatory revision `b2a74dc`. The dashboard uses the original view implementations, styles, and WebSocket protocol. GitHub Pages still hosts the standalone lab and now links to the full dashboard.
+- Deployed a separate service and SQLite database on the Oracle VM. The 48-hour index, time-series samples, and daily rollups are populated by the new collector. The database started empty. The new service uses its own DHT identity and public hostname, with the upstream public metadata filters and the raw visitor-address log disabled.
+- The lab’s 12 JavaScript tests, both Go test suites and vet runs, the Vite build, all 450 Observatory frontend tests, and the bundle limits passed. Four local Chromium tests covered the Ring and its live socket, Graph, Stats, and both feed formats.
+- Public Chromium rendered the Ring, Graph, Stats charts, and the torrent panel. The live WebSocket delivered a frame with 456 graph nodes and 452 edges. The public JSON Feed returned nine newly indexed entries, and RSS returned HTTP 200. The boot script restarted the new service in a clean environment. All nine torrent records and the historical samples persisted across that restart.
+- Codex ran this integration and verification pass with GPT‑6.2‑Sol at medium reasoning effort.
+
+[Live Observatory](https://dht-tracker.esdy.cc/#ring) · [Graph](https://dht-tracker.esdy.cc/#graph) · [Stats](https://dht-tracker.esdy.cc/#stats) · [Torrent feed](https://dht-tracker.esdy.cc/#stats/torrents)

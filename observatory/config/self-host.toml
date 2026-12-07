@@ -1,0 +1,12 @@
+data_dir = "data"
+geoip_dir = "data/geoip"
+http_addr = "127.0.0.1:8092"
+public_url = "http://127.0.0.1:8092"
+port = 6901
+packets_per_second = 120
+crawl_workers = 48
+fetch_concurrency = 64
+min_sightings = 2
+ws_max = 120
+inbound_per_second = 500
+metadata_budget_mb = 96

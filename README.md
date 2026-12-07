@@ -1,7 +1,9 @@
 # DHT Tracker
 
-DHT Tracker shows how a node finds its way through BitTorrent’s distributed hash table (DHT). Step through an 8-bit teaching model on the original Observatory ring in the browser, then watch the same Observatory ring render real 160-bit lookups from the bundled Go collector.
+DHT Tracker visualizes BitTorrent’s distributed hash table (DHT). The full Observatory shows live traffic on the 160-bit Ring, a peer Graph, historical Stats, and a rolling torrent feed. The standalone lookup lab lets you step through an 8-bit model of the same protocol.
 
+- [Open the full live Observatory](https://dht-tracker.esdy.cc/#ring)
+- [Graph](https://dht-tracker.esdy.cc/#graph) · [Stats](https://dht-tracker.esdy.cc/#stats) · [Torrent feed](https://dht-tracker.esdy.cc/#stats/torrents)
 - [Open the offline-capable lookup lab](https://amanverasia.github.io/dht-tracker/)
 - [Open the live network with the hosted collector](https://amanverasia.github.io/dht-tracker/?feed=https%3A%2F%2Fdht-feed.esdy.cc%2Fapi%2Flatest)
 - [Download the offline HTML or the Go collector](https://github.com/amanverasia/dht-tracker/releases/latest)
@@ -14,6 +16,22 @@ DHT Tracker shows how a node finds its way through BitTorrent’s distributed ha
 **Real UDP lookup.** Unpack the collector archive for your platform, keep the executable and `index.html` together, and run the executable. Open `http://127.0.0.1:8090`, choose **Live network**, and select **Run live lookup**. Use `./dht-tracker -once` for a JSON report in the terminal. The collector sends at most 16 read-only `find_node` queries per run. The live ring shows observed activity in 360 keyspace slices, referral chords, and numbered query hops. The side panels show latency, shared prefix length, and referral counts. It discards node addresses and does not persist reports to disk.
 
 The lab models `get_peers` with synthetic contacts. The live probe uses `find_node` on a random target to show real routing behavior. See [BEP 5](https://www.bittorrent.org/beps/bep_0005.html) for the protocol.
+
+## Self-host the full Observatory
+
+The Observatory uses Node 24.15+ (major version 24) or Node 22.22.2+ (major version 22), and Go 1.27.4+. The Go executable embeds the original Vite frontend and serves it, the WebSocket, and the feeds on the same origin.
+
+```sh
+cd observatory
+npm --prefix web ci
+npm --prefix web run build
+go build -o bin/dhtviz ./cmd/dhtviz
+./bin/dhtviz -config config/self-host.toml
+```
+
+Open `http://127.0.0.1:8092`. Use your own HTTPS reverse proxy or tunnel for public access, and set `public_url` in the TOML to match. The collector needs outbound DNS, UDP for DHT queries, and TCP to retrieve torrent metadata. Listening on a reachable UDP port improves inbound observations. The dashboard can publish through an outbound tunnel from behind NAT.
+
+**What is stored.** The full Observatory writes torrent metadata, time-series samples, and daily aggregate history to SQLite in `observatory/data`. The recent feed and searchable index cover 48 hours. The daily archive API offers up to 365 days of aggregates. Downloads of torrent contents are outside the metadata pipeline, and public responses omit peer addresses. Each deployment accumulates its own history from startup. The standalone probe keeps up to 12 recent samples in memory.
 
 ## Build from source
 
@@ -64,4 +82,4 @@ The GitHub Pages deployment serves static HTML. A separately hosted collector ca
 
 4. In the deployed lab, open **Live network** and enter the HTTPS endpoint. A judge link can include it directly, for example `?feed=https%3A%2F%2Fdht-feed.example.com%2Fapi%2Flatest` after the Pages URL.
 
-The Estudely DHT Observatory preceded this project. DHT Tracker reuses its bencode and KRPC packages, appearance system, and Canvas ring paths in this repository. The 360-slice wave is fed by synthetic crawl activity, and the numbered replay follows the scenario’s actual simulated queries. The bundled Source Serif 4 and IBM Plex Mono fonts are distributed under the SIL Open Font License. See the evidence pack for provenance.
+The maintainer’s Estudely DHT Observatory preceded this project. The full frontend and collector were ported from upstream revision `b2a74dc` into `observatory/`. The lab also reuses the appearance system, Canvas ring paths, and protocol codecs. Its 360-slice wave uses synthetic crawl activity and the numbered replay follows the scenario’s simulated queries. Source Serif 4 and IBM Plex Mono are distributed under the SIL Open Font License. See the evidence pack for provenance.

@@ -30,6 +30,7 @@ code { font: inherit; color: var(--blue); }
 .topbar { display: flex; gap: 10px; align-items: center; }
 .topbar h1 { margin-right: auto; font-size: 20px; white-space: nowrap; }
 .topbar h1 span { font-weight: 400; color: var(--muted); }
+.observatory-link { white-space: nowrap; }
 .topbar nav, .controls { display: flex; align-items: center; gap: 6px; }
 .source-state { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; white-space: nowrap; }
 .source-state::before { content: ""; inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--blue); }
@@ -123,7 +124,7 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
   button, select, input { min-height: 36px; }
   .topbar { flex-wrap: wrap; gap: 6px; }
   .topbar h1 { flex: 1 1 calc(100% - 106px); font-size: clamp(16px, 4.5vw, 20px); }
-  .topbar nav { order: 1; }
+  .topbar nav, .observatory-link { order: 1; }
   .source-state { order: 2; margin-left: auto; }
   .instrument {
     grid-template-columns: 1fr;

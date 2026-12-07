@@ -1,0 +1,29 @@
+/* The embeddable live card (/embed): its own small stylesheet, so a page that
+   frames it loads none of the app's. Same colour tokens as styles.css. */
+:root {
+  --bg: #f4f1ea; --paper: #faf8f3; --ink: #1c1b19; --muted: #6b665c; --hair: #d8d2c4; --blue: #2b4c7e; --rust: #c2410c;
+  --serif: Georgia, "Times New Roman", serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12151c; --paper: #181c25; --ink: #e9e2d0; --muted: #96938a; --hair: #2c3240; --blue: #7fa4d8; --rust: #e8692f; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #12151c; --paper: #181c25; --ink: #e9e2d0; --muted: #96938a; --hair: #2c3240; --blue: #7fa4d8; --rust: #e8692f; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 13px/1.4 var(--mono); }
+a { color: var(--blue); }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; margin: 0; padding: 12px 14px; min-height: 100vh; background: var(--paper); border: 1px solid var(--hair); }
+.card h1 { grid-column: 1 / -1; margin: 0; font: 600 16px var(--serif); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.card h1 .kicker { color: var(--muted); font-weight: 400; }
+.card h1 a { font: 11px var(--mono); }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 0; }
+.kpis dt { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.kpis dd { margin: 0; font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ring { width: 120px; height: 120px; display: block; }
+.foot { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 10px; color: var(--muted); }
+.foot .dot::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--muted); }
+.foot .dot[data-state="live"]::before { background: var(--blue); }
+.foot .dot[data-state="offline"]::before { background: var(--rust); }
+@media (max-width: 260px) { .card { grid-template-columns: 1fr; } .ring { margin: 0 auto; } }

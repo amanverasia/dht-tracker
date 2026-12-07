@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>{{.Title}} · Operator · Estudely DHT Tracker</title>
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12151c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/theme-init.js"></script>
+<style>
+{{with .Fonts}}{{if .Mono400}}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:400;src:url({{.Mono400}}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}{{end}}
+{{if .Mono500}}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:500;src:url({{.Mono500}}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}{{end}}
+{{if .Mono400Ext}}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:400;src:url({{.Mono400Ext}}) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}{{end}}
+{{if .Mono500Ext}}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:500;src:url({{.Mono500Ext}}) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}{{end}}
+{{if .Serif}}@font-face{font-family:"Source Serif 4 Variable";font-style:normal;font-display:swap;font-weight:200 900;src:url({{.Serif}}) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}{{end}}
+{{if .SerifExt}}@font-face{font-family:"Source Serif 4 Variable";font-style:normal;font-display:swap;font-weight:200 900;src:url({{.SerifExt}}) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}{{end}}{{end}}
+:root {
+  --bg: #f4f1ea; --paper: #faf8f3; --ink: #1c1b19; --muted: #6b665c; --hair: #d8d2c4;
+  --blue: #2b4c7e; --rust: #c2410c; --panel: rgba(250, 248, 243, 0.95);
+  --cat1: #2b4c7e; --cat2: #c2410c; --cat3: #5b7f5e; --cat4: #8a6d3b; --cat5: #6b4c7e; --cat6: #3f7f86; --cat-other: #8a8477;
+  --serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151c; --paper: #181c25; --ink: #e9e2d0; --muted: #96938a; --hair: #2c3240;
+    --blue: #7fa4d8; --rust: #e8692f; --panel: rgba(24, 28, 37, 0.95);
+    --cat1: #7fa4d8; --cat2: #e8692f; --cat3: #8fbf92; --cat4: #d1ad6e; --cat5: #b39ad8; --cat6: #7fc4c9; --cat-other: #646b7b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151c; --paper: #181c25; --ink: #e9e2d0; --muted: #96938a; --hair: #2c3240;
+  --blue: #7fa4d8; --rust: #e8692f; --panel: rgba(24, 28, 37, 0.95);
+  --cat1: #7fa4d8; --cat2: #e8692f; --cat3: #8fbf92; --cat4: #d1ad6e; --cat5: #b39ad8; --cat6: #7fc4c9; --cat-other: #646b7b;
+  color-scheme: dark;
+}
+:root[data-palette="lcd"] {
+  --bg: #cfd7b5; --paper: #dae2bf; --ink: #1a2414; --muted: #35412c; --hair: #93a17c;
+  --blue: #1f4b38; --rust: #8c3d19; --panel: rgba(218, 226, 191, 0.96);
+  --cat1: #1f4b38; --cat2: #8c3d19; --cat3: #3e6b3e; --cat4: #6a5523; --cat5: #4c436b; --cat6: #266064; --cat-other: #535c44;
+  color-scheme: light;
+}
+:root[data-palette="mono"] {
+  --bg: #f6f6f4; --paper: #ffffff; --ink: #111111; --muted: #52524e; --hair: #d4d4d0;
+  --blue: #1f3a60; --rust: #8f2d14; --panel: rgba(255, 255, 255, 0.96);
+  --cat1: #111111; --cat2: #8f2d14; --cat3: #3b5941; --cat4: #6a5328; --cat5: #4f3a65; --cat6: #255a60; --cat-other: #686862;
+  color-scheme: light;
+}
+:root[data-palette="vt320"] {
+  --bg: #120d05; --paper: #191208; --ink: #ffb347; --muted: #d49b46; --hair: #453014;
+  --blue: #ffd27d; --rust: #ff7038; --panel: rgba(25, 18, 8, 0.96);
+  --cat1: #ffd27d; --cat2: #ff7038; --cat3: #d9a74a; --cat4: #e88e3d; --cat5: #f2be6b; --cat6: #c78b36; --cat-other: #b58c4c;
+  color-scheme: dark;
+}
+:root[data-palette="phosphor"] {
+  --bg: #07110b; --paper: #0c1a11; --ink: #72f295; --muted: #58c977; --hair: #1d3c27;
+  --blue: #7ee3c4; --rust: #e89b3c; --panel: rgba(12, 26, 17, 0.96);
+  --cat1: #72f295; --cat2: #e89b3c; --cat3: #4ad991; --cat4: #a3e675; --cat5: #7ee3c4; --cat6: #52d1b2; --cat-other: #539e6c;
+  color-scheme: dark;
+}
+:root[data-palette="blueprint"] {
+  --bg: #0c1d36; --paper: #112645; --ink: #edf4ff; --muted: #a1bce3; --hair: #294978;
+  --blue: #7cc0ff; --rust: #f48c5b; --panel: rgba(17, 38, 69, 0.96);
+  --cat1: #7cc0ff; --cat2: #f48c5b; --cat3: #83d9b8; --cat4: #e8c374; --cat5: #b8b3ff; --cat6: #74dce6; --cat-other: #8ba5c9;
+  color-scheme: dark;
+}
+:root[data-font="mono"] h1,:root[data-font="mono"] h2,:root[data-font="mono"] h3{font-family:var(--mono);letter-spacing:-.02em}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 var(--mono);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0}
+a{color:var(--blue)}
+button,input,select{font:inherit;color:inherit}
+button,.btn{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--hair);border-radius:3px;padding:3px 8px;cursor:pointer;color:var(--ink);text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--muted)}
+.btn[aria-current="page"]{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 14%,transparent)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+select{background:var(--paper);border:1px solid var(--hair);border-radius:3px;padding:2px 6px}
+code{font-family:var(--mono)}
+.label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+.topbar{position:sticky;top:12px;z-index:5;margin:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--hair);border-radius:4px;padding:10px 12px}
+.topbar h1{font-size:20px;white-space:nowrap}
+.topbar h1 a{color:inherit;text-decoration:none}
+.topbar .kicker{color:var(--muted);font-weight:400}
+.topbar .role{margin-right:auto}
+.topbar nav,.topbar form{display:flex;gap:6px;align-items:center;margin:0}
+.topbar form label{display:flex;gap:6px;align-items:center;color:var(--muted)}
+main{max-width:1280px;margin:0 auto;padding:0 max(16px,4vw) 48px}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:20px 0 6px}
+.head h2{margin-right:auto;font-size:20px}
+.intro{color:var(--muted);font-size:12px;max-width:96ch;margin:0 0 12px}
+.notice{margin:8px 0 16px;padding:6px 10px;border-left:2px solid var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));grid-auto-flow:row dense;gap:28px 24px;margin-top:20px}
+.figure{margin:0;min-width:0}
+.figure.wide{grid-column:1/-1}
+.figure h3{font-size:15px;margin-bottom:8px}
+.figure figcaption,.cap{color:var(--muted);font-size:11px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:4px;overflow:hidden;margin:6px 0 0}
+.kpi{background:var(--bg);padding:10px 12px}
+.kpi b{display:block;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi.warn b{color:var(--rust)}
+.scroll{overflow-x:auto}
+table.data{border-collapse:collapse;width:100%;font-size:12px}
+table.data th{font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left}
+table.data th,table.data td{padding:4px 14px 4px 0;border-bottom:1px solid var(--hair);white-space:nowrap}
+table.data th.num,table.data td.num{text-align:right}
+table.data th:last-child,table.data td:last-child{padding-right:0}
+.rank{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px;font-size:12px}
+.rank li{display:contents}
+.rank .k{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .bar{grid-column:1/-1;height:3px;background:var(--hair);margin-bottom:6px}
+.rank .bar>span{display:block;height:100%;background:var(--blue)}
+.chart{display:block;width:100%;height:140px}
+.chart rect{fill:var(--blue)}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-top:1px solid var(--hair);padding-top:4px}
+.empty{color:var(--muted);padding:28px 0;text-align:center;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.empty h3{color:var(--ink);margin-bottom:4px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+.filters form{display:flex;gap:6px;align-items:center;margin:0 0 0 auto}
+.tlist{list-style:none;margin:0;padding:0}
+.tlist li{border-top:1px solid var(--hair)}
+.tlist li:last-child{border-bottom:1px solid var(--hair)}
+.tlist a.row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:2px 8px;padding:7px 0;color:inherit;text-decoration:none}
+.tlist a.row:hover .name{color:var(--blue)}
+.tlist .glyph{color:var(--muted)}
+.tlist .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tlist .meta{grid-column:2/-1;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.tlist .masked .name{color:var(--muted);font-style:italic}
+.badge{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--hair);border-radius:3px;padding:0 5px;color:var(--muted);vertical-align:1px}
+.badge.pending{border-color:var(--rust);color:var(--rust)}
+.hash{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.back{display:inline-block;margin-top:20px;text-decoration:none}
+dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:8px 0 0}
+dl.kv dt{color:var(--muted)}
+dl.kv dd{margin:0;overflow-wrap:anywhere}
+.note{font-size:11px;color:var(--muted);margin-top:2px}
+.evidence-title{font-family:var(--serif);font-size:17px;margin:0 0 4px;overflow-wrap:anywhere}
+ol.files{margin:0;padding:0;list-style:none;font-size:12px;max-height:60vh;overflow:auto;border-top:1px solid var(--hair)}
+ol.files li{display:flex;justify-content:space-between;gap:16px;padding:3px 0;border-bottom:1px solid var(--hair);overflow-wrap:anywhere}
+ol.files small{color:var(--muted);white-space:nowrap;font-size:11px}
+.actions form{margin:0 0 16px}
+.actions button{border-color:var(--ink)}
+.actions button.secondary{border-color:var(--hair)}
+.actions button.danger{border-color:var(--rust);color:var(--rust)}
+.actions details{border-top:1px solid var(--hair);padding:8px 0}
+.actions summary{cursor:pointer}
+.actions details p{color:var(--muted);font-size:12px}
+.check{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
+.pager{display:flex;justify-content:space-between;margin:14px 0}
+.credit{margin:40px 0 0;padding-top:12px;border-top:1px solid var(--hair);font-size:11px;color:var(--muted)}
+@media (max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.topbar{position:static}.topbar h1{font-size:18px}.filters form{margin-left:0}}
+</style></head><body>
+<header class="topbar"><h1><a href="/"><span class="kicker">Estudely</span> DHT Observatory</a></h1><span class="label role">operator</span><nav aria-label="Admin sections"><a class="btn" href="/admin/reports"{{if not .Traffic}} aria-current="page"{{end}}>⚑ Reports</a><a class="btn" href="/admin/traffic"{{if .Traffic}} aria-current="page"{{end}}>◔ Traffic</a></nav><form method="post" action="/admin/timezone"><input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="back" value="{{.Back}}"><label>time <select name="zone" aria-label="Display time zone">{{range zones}}<option {{if eq . $.ZoneName}}selected{{end}}>{{.}}</option>{{end}}</select></label><button>set</button></form><a class="btn" href="/cdn-cgi/access/logout">Sign out</a></header>
+<main>
+{{if .Detail}}{{with .Detail}}
+<a class="back" href="/admin/reports">← Reports</a>
+<div class="head"><h2>{{reason .Reason}}</h2><span class="badge {{if .Pending}}pending{{end}}">{{.StatusLabel}}</span></div>
+{{if $.Notice}}<p class="notice" role="status">{{$.Notice}}</p>{{end}}
+<p class="intro">{{.StatusNote}}</p>
+<div class="grid">
+<div>
+<figure class="figure"><h3>Saved torrent details</h3>{{if .HasSnapshot}}<p class="evidence-title">{{.Name}}</p><div class="hash">{{.Infohash}}</div>
+<dl class="kv"><dt>Category at capture</dt><dd>{{.Category}}</dd><dt>Size · files</dt><dd>{{bytes .Size}} · {{.FileCount}} file{{if ne .FileCount 1}}s{{end}}</dd><dt>Snapshot captured</dt><dd>{{date $.Zone .CapturedAt}}</dd><dt>Evidence source</dt><dd>{{if eq .Source "backfill"}}Backfilled from metadata available after the report. This does not reconstruct the original report-time view.{{else}}Captured when this report was first submitted.{{end}}</dd><dt>Safety rules</dt><dd><code>{{.RulesVersion}}</code></dd></dl>{{else}}<p>No saved metadata is available for this report. The torrent may have expired before snapshots were enabled.</p><div class="hash">{{.Infohash}}</div>{{end}}</figure>
+{{if .HasSnapshot}}<figure class="figure" style="margin-top:28px"><h3>Saved file paths</h3>{{if .Files}}<ol class="files">{{range .Files}}<li><span>{{.Path}}</span><small>{{bytes .Size}}</small></li>{{end}}</ol>{{else}}<p class="muted">No file paths were stored.</p>{{end}}<figcaption>Metadata only. File contents are never downloaded or shown. Up to 200 paths are retained.</figcaption></figure>{{end}}
+</div>
+<aside>
+<figure class="figure"><h3>Report history</h3>
+<dl class="kv"><dt>Submissions</dt><dd>{{.Count}}<div class="note">Counts are submissions, not distinct people. A report is an allegation.</div></dd><dt>First report</dt><dd>{{date $.Zone .FirstAt}}</dd><dt>Latest report</dt><dd>{{date $.Zone .LastAt}}</dd><dt>Protection</dt><dd>{{.Effect}}</dd>{{if .ReviewAction}}<dt>Latest review</dt><dd>{{decision .ReviewAction}} · {{date $.Zone .ReviewedAt}}<div class="note">Covered {{.ReviewedCount}} of {{.Count}} submissions. Current protection determines whether further action is needed.</div></dd>{{else}}<dt>Operator review</dt><dd>No dashboard decision recorded.</dd>{{end}}</dl></figure>
+<figure class="figure actions" style="margin-top:28px"><h3>Review decision</h3><figcaption style="margin:0 0 12px">Public caches can take up to a minute to reflect a restriction.</figcaption>
+{{if not .Blocked}}<form method="post" action="{{.ReviewURL}}"><input type="hidden" name="csrf" value="{{$.CSRF}}"><input type="hidden" name="count" value="{{.Count}}"><input type="hidden" name="review" value="{{.ReviewVersion}}"><input type="hidden" name="action" value="mask"><button>Mask adult content</button><p class="note">Hide the title and file paths wherever this hash appears publicly. Keep the metadata for review. This does not close abuse or other allegations automatically.</p></form>{{end}}
+<form method="post" action="{{.ReviewURL}}"><input type="hidden" name="csrf" value="{{$.CSRF}}"><input type="hidden" name="count" value="{{.Count}}"><input type="hidden" name="review" value="{{.ReviewVersion}}"><input type="hidden" name="action" value="dismiss"><button class="secondary">Dismiss report</button><p class="note">Close this report. Existing classifier masks and operator restrictions remain in place.</p></form>
+{{if eq .Override "mask"}}<details><summary>Remove the operator mask</summary><p>Makes the title and file paths public again, unless the classifier or denylist.txt still masks them. This report will need review again. Blocks cannot be removed here.</p><form method="post" action="{{.URL}}/unmask"><input type="hidden" name="csrf" value="{{$.CSRF}}"><input type="hidden" name="review" value="{{.ReviewVersion}}"><label class="check"><input type="checkbox" name="confirm" value="unmask" required><span>I want to remove the mask I set on this hash.</span></label><button class="secondary">Remove mask</button></form></details>{{end}}
+{{if not .Blocked}}<details><summary>Block this hash permanently</summary><p>Remove its indexed title and file paths, and prevent future collection. Saved report evidence remains until its retention period ends.</p><form method="post" action="{{.ReviewURL}}"><input type="hidden" name="csrf" value="{{$.CSRF}}"><input type="hidden" name="count" value="{{.Count}}"><input type="hidden" name="review" value="{{.ReviewVersion}}"><input type="hidden" name="action" value="block"><label class="check"><input type="checkbox" name="confirm" value="block" required><span>I have reviewed the available evidence and want to block this infohash.</span></label><button class="danger">Confirm permanent block</button></form></details>{{end}}
+</figure>
+</aside>
+</div>
+{{end}}{{else if .Traffic}}{{with .Traffic}}
+<div class="head"><h2>Traffic</h2><span class="label">updated {{.Updated}}</span></div>
+<p class="intro">Aggregate counts only: no addresses, paths or queries are kept for this page, and figures lag by up to a minute. Unique visitors are browser page loads per UTC day, counted with a seed that changes daily and on restart (so a restart can count someone twice). The raw access log stays on the server in <code>data/access/</code> for 7 days and is never shown here.</p>
+<div class="kpis" role="list">
+<div class="kpi" role="listitem"><span class="label">live viewers</span><b>{{.ViewersNow}}</b></div>
+<div class="kpi" role="listitem"><span class="label">peak 1h · 24h</span><b>{{.PeakViewers1h}} · {{.PeakViewers24h}}</b></div>
+<div class="kpi" role="listitem"><span class="label">terminal streams</span><b>{{.StreamsNow}}</b></div>
+<div class="kpi" role="listitem"><span class="label">unique visitors today</span><b>{{n .Uniques}}</b></div>
+<div class="kpi" role="listitem"><span class="label">page views today</span><b>{{n .Pages}}</b></div>
+<div class="kpi" role="listitem"><span class="label">origin requests today</span><b>{{n .Requests}}</b></div>
+<div class="kpi{{if .Limited}} warn{{end}}" role="listitem"><span class="label">rate-limited today</span><b>{{n .Limited}}</b></div>
+<div class="kpi{{if .Errors}} warn{{end}}" role="listitem"><span class="label">server errors today</span><b>{{n .Errors}}</b></div>
+</div>
+<div class="grid">
+<figure class="figure wide"><h3>Origin requests per minute</h3><svg class="chart" viewBox="0 0 {{.ChartW}} {{.ChartH}}" preserveAspectRatio="none" role="img" aria-label="Origin requests per minute over the last six hours, peak {{.BarMax}} per minute">{{range .Bars}}<rect x="{{.X}}" y="{{.Y}}" width="2" height="{{.H}}"/>{{end}}</svg><div class="axis"><span>6h ago</span><span>4h</span><span>2h</span><span>now</span></div><figcaption>Last 6 hours, peak {{.BarMax}}/min. Requests answered from Cloudflare's cache never reach the server and are not counted.</figcaption></figure>
+<figure class="figure wide"><h3>By route group</h3><div class="scroll"><table class="data"><thead><tr><th scope="col">group</th><th scope="col" class="num">requests</th><th scope="col" class="num">ok</th><th scope="col" class="num">3xx</th><th scope="col" class="num">4xx</th><th scope="col" class="num">429</th><th scope="col" class="num">5xx</th><th scope="col" class="num">p50</th><th scope="col" class="num">p95</th></tr></thead><tbody>{{range .Groups24h}}<tr><td>{{.Label}}</td><td class="num">{{n .Requests}}</td><td class="num">{{n .OK}}</td><td class="num">{{n .Redirect}}</td><td class="num">{{n .Client}}</td><td class="num">{{n .Limited}}</td><td class="num">{{n .Errors}}</td><td class="num">{{.P50}}</td><td class="num">{{.P95}}</td></tr>{{else}}<tr><td colspan="9" class="muted">No requests recorded yet.</td></tr>{{end}}</tbody></table></div><figcaption>Last 24 h ({{n .Req24h}} requests; {{n .Req1h}} in the last hour). Latency is the server's time to answer, as histogram bucket bounds; WebSocket and streams are left out.</figcaption></figure>
+<figure class="figure"><h3>Page views by country</h3>{{if .Countries}}{{with .Countries}}<ul class="rank">{{range .}}<li><span class="k">{{.Label}}</span><span class="num">{{n .Value}}</span><span class="num muted">{{.Pct}}</span><span class="bar"><span style="width:{{.W}}%"></span></span></li>{{end}}</ul>{{end}}{{else}}<p class="muted">None yet.</p>{{end}}<figcaption>Browser page loads in the last 24 h, by Cloudflare country.</figcaption></figure>
+<figure class="figure"><h3>Unique visitors by country</h3>{{if .UniqueCountries}}{{with .UniqueCountries}}<ul class="rank">{{range .}}<li><span class="k">{{.Label}}</span><span class="num">{{n .Value}}</span><span class="num muted">{{.Pct}}</span><span class="bar"><span style="width:{{.W}}%"></span></span></li>{{end}}</ul>{{end}}{{else}}<p class="muted">None yet.</p>{{end}}<figcaption>Today (UTC), estimated.</figcaption></figure>
+<figure class="figure"><h3>Referrers</h3>{{if .Referrers}}{{with .Referrers}}<ul class="rank">{{range .}}<li><span class="k">{{.Label}}</span><span class="num">{{n .Value}}</span><span class="num muted">{{.Pct}}</span><span class="bar"><span style="width:{{.W}}%"></span></span></li>{{end}}</ul>{{end}}{{else}}<p class="muted">None yet.</p>{{end}}<figcaption>Referring host for browser page loads, last 24 h.</figcaption></figure>
+<figure class="figure"><h3>Clients</h3>{{if .Clients}}{{with .Clients}}<ul class="rank">{{range .}}<li><span class="k">{{.Label}}</span><span class="num">{{n .Value}}</span><span class="num muted">{{.Pct}}</span><span class="bar"><span style="width:{{.W}}%"></span></span></li>{{end}}</ul>{{end}}{{else}}<p class="muted">None yet.</p>{{end}}<figcaption>Every origin request in the last 24 h: browser, terminal (curl and friends) or bot.</figcaption></figure>
+<figure class="figure wide"><h3>Last 14 days</h3><div class="scroll"><table class="data"><thead><tr><th scope="col">day (utc)</th><th scope="col" class="num">unique visitors</th><th scope="col" class="num">page views</th><th scope="col" class="num">origin requests</th><th scope="col" class="num">rate-limited</th><th scope="col" class="num">5xx</th></tr></thead><tbody>{{range .Days}}<tr><td>{{.Day}}</td><td class="num">{{n .Uniques}}</td><td class="num">{{n .Pages}}</td><td class="num">{{n .Requests}}</td><td class="num">{{n .Limited}}</td><td class="num">{{n .Errors}}</td></tr>{{else}}<tr><td colspan="6" class="muted">No days recorded yet.</td></tr>{{end}}</tbody></table></div>{{if .LogDrops24h}}<figcaption>{{.LogDrops24h}} access-log lines were dropped in the last 24 h (queue full or disk cap reached).</figcaption>{{end}}</figure>
+</div>
+{{end}}{{else}}
+<div class="head"><h2>Reports</h2><span class="label">private inbox</span></div>
+{{if .Notice}}<p class="notice" role="status">{{.Notice}}</p>{{end}}
+<p class="intro">Status reflects current classifier and operator protection when this page loads. Already masked adult reports and blocked hashes are kept under already addressed. Reports and snapshots expire about nine days after the latest submission; mask and block decisions persist.</p>
+<div class="filters" aria-label="Report counts"><a class="btn" href="/admin/reports?status=pending&amp;reason={{.Reason}}"{{if eq .Status "pending"}} aria-current="page"{{end}}>{{.Pending}} need review</a><a class="btn" href="/admin/reports?status=addressed&amp;reason={{.Reason}}"{{if eq .Status "addressed"}} aria-current="page"{{end}}>{{.Addressed}} already addressed</a><a class="btn" href="/admin/reports?status=reviewed&amp;reason={{.Reason}}"{{if eq .Status "reviewed"}} aria-current="page"{{end}}>{{.Reviewed}} dismissed</a><a class="btn" href="/admin/reports?status=all&amp;reason={{.Reason}}"{{if eq .Status "all"}} aria-current="page"{{end}}>all</a>
+<form method="get" action="/admin/reports"><input type="hidden" name="status" value="{{.Status}}"><label class="label" for="reason">reason</label><select id="reason" name="reason"><option value="">all reasons</option><option value="abuse" {{if eq .Reason "abuse"}}selected{{end}}>suspected child abuse</option><option value="adult" {{if eq .Reason "adult"}}selected{{end}}>adult content not masked</option><option value="other" {{if eq .Reason "other"}}selected{{end}}>other</option></select><button>apply</button></form></div>
+{{if .Reports}}<ul class="tlist">{{range .Reports}}<li{{if not .HasSnapshot}} class="masked"{{end}}><a class="row" href="{{.URL}}"><span class="glyph" aria-hidden="true">{{if eq .Reason "abuse"}}⚠{{else if eq .Reason "adult"}}◐{{else}}○{{end}}</span><span class="name">{{if .HasSnapshot}}{{.Name}}{{else}}Metadata unavailable{{end}}</span><span class="num">×{{.Count}}</span><span class="meta">{{reason .Reason}} · <span class="badge {{if .Pending}}pending{{end}}">{{.StatusLabel}}</span>{{if .ReviewAction}} · reviewed: {{decision .ReviewAction}}{{end}} · {{.Effect}} · latest {{date $.Zone .LastAt}}<br><span class="hash">{{.Infohash}}</span></span></a></li>{{end}}</ul>
+{{else}}<div class="empty"><h3>No reports in this view</h3><p>Try another filter, or check back after new reports arrive.</p></div>{{end}}
+<nav class="pager" aria-label="Report pages">{{if .Prev}}<a href="{{.Prev}}">← previous 50</a>{{else}}<span></span>{{end}}{{if .Next}}<a href="{{.Next}}">next 50 →</a>{{end}}</nav>
+{{end}}
+<p class="credit">Private operator view of the <a href="/">Estudely DHT Tracker</a>. Signed in through Cloudflare Access.</p>
+</main></body></html>

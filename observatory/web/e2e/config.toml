@@ -1,0 +1,13 @@
+# A small, local crawler for the browser smoke tests (see playwright.config.ts).
+# It joins the real DHT, but at a trickle and on its own port and data dir.
+data_dir = "bin/e2e-data"
+geoip_dir = "bin/e2e-data/geoip"
+port = 16900
+http_addr = "127.0.0.1:8099"
+packets_per_second = 50
+crawl_workers = 8
+fetch_concurrency = 4
+ws_max = 20
+# The suite loads many pages from one address; the production limits would answer 429.
+api_per_minute = 6000
+search_per_minute = 600

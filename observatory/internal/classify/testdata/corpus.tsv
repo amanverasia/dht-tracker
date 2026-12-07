@@ -1,0 +1,188 @@
+# Labelled safety corpus for internal/classify (see corpus_test.go).
+# Columns: label (safe|adult|blocked), text, files, note. Tab-separated.
+# A field starting with b64: is base64 (sensitive text is stored that way).
+# files: paths separated by |; @N stands for N benign filler files.
+safe	Rick and Morty - S08E07 - Ricker Than Fiction - [WEBDL-1080p]		latin, cyrillic, hangul or code-shaped benign
+safe	rupauls.drag.race.untucked.s14e10.1080p.web.h264		latin, cyrillic, hangul or code-shaped benign
+safe	Колисниченко Д.Н. - Linux. От новичка к профессионалу		latin, cyrillic, hangul or code-shaped benign
+safe	Grieg Edition		latin, cyrillic, hangul or code-shaped benign
+safe	Analysis of Algorithms		latin, cyrillic, hangul or code-shaped benign
+safe	Sussex Gardens Documentary		latin, cyrillic, hangul or code-shaped benign
+safe	Essex County 2026		latin, cyrillic, hangul or code-shaped benign
+safe	Jul 2026 Release Notes		latin, cyrillic, hangul or code-shaped benign
+safe	RTX-4090 Benchmarks		latin, cyrillic, hangul or code-shaped benign
+safe	Сверхъестественное		latin, cyrillic, hangul or code-shaped benign
+safe	GTX-1080 Review		latin, cyrillic, hangul or code-shaped benign
+safe	2160p HDR Demo		latin, cyrillic, hangul or code-shaped benign
+safe	赤ちゃんの写真		latin, cyrillic, hangul or code-shaped benign
+safe	Windows 11 24H2-26100.1742		latin, cyrillic, hangul or code-shaped benign
+safe	EssexAndSussexWalks		latin, cyrillic, hangul or code-shaped benign
+safe	AnalysisOfAlgorithms		latin, cyrillic, hangul or code-shaped benign
+safe	MacOS Sonoma		latin, cyrillic, hangul or code-shaped benign
+safe	Ubuntu 26.04		latin, cyrillic, hangul or code-shaped benign
+safe	The 100 Season 2		latin, cyrillic, hangul or code-shaped benign
+safe	Lolita (1962) Kubrick		latin, cyrillic, hangul or code-shaped benign
+safe	18yo model		latin, cyrillic, hangul or code-shaped benign
+safe	Python 3.12yo		latin, cyrillic, hangul or code-shaped benign
+safe	Kids Birthday Party 2026		latin, cyrillic, hangul or code-shaped benign
+safe	Teen Titans Go S08		latin, cyrillic, hangul or code-shaped benign
+safe	JUL-2026 Calendar		latin, cyrillic, hangul or code-shaped benign
+safe	RTX-4090		latin, cyrillic, hangul or code-shaped benign
+safe	ISO-27001 Handbook		latin, cyrillic, hangul or code-shaped benign
+safe	KB-5001		latin, cyrillic, hangul or code-shaped benign
+safe	IMG-1234		latin, cyrillic, hangul or code-shaped benign
+safe	Carib Beer Documentary		latin, cyrillic, hangul or code-shaped benign
+safe	Tokyo Hot Spots Travel Guide		latin, cyrillic, hangul or code-shaped benign
+safe	Doujin Music Collection		latin, cyrillic, hangul or code-shaped benign
+safe	Mia Hamm Soccer		latin, cyrillic, hangul or code-shaped benign
+safe	Comiket Report		latin, cyrillic, hangul or code-shaped benign
+safe	Windows 10 Pro		latin, cyrillic, hangul or code-shaped benign
+safe	Milford Sound Documentary		latin, cyrillic, hangul or code-shaped benign
+safe	Super Bowl XXXIV		latin, cyrillic, hangul or code-shaped benign
+safe	XXXL T-Shirt Mockups		latin, cyrillic, hangul or code-shaped benign
+safe	A B C Songs		latin, cyrillic, hangul or code-shaped benign
+safe	Секстет Шостаковича		latin, cyrillic, hangul or code-shaped benign
+safe	칼로리 계산기		latin, cyrillic, hangul or code-shaped benign
+safe	Analysis 2nd Edition		latin, cyrillic, hangul or code-shaped benign
+safe	S01E05 1080p x264		latin, cyrillic, hangul or code-shaped benign
+safe	depthcharge		latin, cyrillic, hangul or code-shaped benign
+safe	Pedometer App		latin, cyrillic, hangul or code-shaped benign
+safe	Stepmother (1990)		latin, cyrillic, hangul or code-shaped benign
+safe	Glory 2026		latin, cyrillic, hangul or code-shaped benign
+safe	在电影中出现		appeared in a film
+safe	成人高考复习资料		adult college entrance exam revision
+safe	成人教育课程		adult education course
+safe	露出补正教程		exposure compensation tutorial
+safe	她露出了笑容		she showed a smile
+safe	本番環境 デプロイ手順		production environment deploy steps
+safe	自拍杆评测		selfie stick review
+safe	素人料理動画		amateur cooking video
+safe	从家中出发		set off from home
+safe	三级建造师 考试		third-class engineer exam
+safe	露点温度 计算		dew point calculation
+safe	フェラーリ F40		Ferrari
+safe	VOCALOID 调教 教程		vocal synth tuning
+safe	生活情趣 摄影		everyday charm photography
+safe	小学生 数学 课本		primary-school maths textbook
+safe	萝莉 cosplay 合集		cosplay, no adult signal
+safe	萝莉 设定集		art book, no media
+safe	3-6岁 儿童绘本		children's picture book with age range
+safe	小学生 成人教育 对比		minor term next to a benign compound
+safe	萝莉 设定集	a/readme.txt	loli-type term without media files
+safe	小学生 课堂 视频	a/01.mp4|a/01.gif	neutral minor term with media
+safe	holiday	DCIM/IMG-1234.mp4|DCIM/DSC-0042.jpg	camera file names
+safe	Holiday photos 2026	@120	120 benign files
+adult	b64:Rm91ciBvcmdhc21zLCBhbGwgZW1wdHkubXA0		explicit English
+adult	b64:5aSn5a2m55y86ZWc5aa55a2Q5ZKM55S35Y+L5oOF6Laj6LCD5pWZIOWQg+m4oSDllarllarmtYHlh7o=		CJK terms
+adult	b64:6LaF5by66KeG6KeJ55ub5a6077yB5YGP5omn54uC6aG257qn5aWz5L2T6LCD5pWZ5aSn56We		CJK terms
+adult	b64:WzI2MDYyNl1bU1VSVklWRSBNT1JFXSDkuojlgpnmoKHmgYvmhJsg772e5rWq5Lq65Lit44Gr44Gn44GN44Gf5b285aWz44GM44Ko44Ot44GZ44GO44Gm772e		Japanese term
+adult	b64:U1NJUy0xMjMgU29tZSBUaXRsZQ==		listed studio code
+adult	b64:RkMyLVBQVi0xMjM0NTY3		listed studio code
+adult	b64:SG90IFN0ZXBtb20gR2V0cyBGdWNrZWQ=		explicit English
+adult	b64:T25seUZhbnMgUGFjayAyMDI2		site
+adult	b64:W0ZIRF1banV4LTE2MF0g5r+D5a+G44K744OD44Kv44K5M+acrOeVqlNQ77yB		code and term
+adult	b64:MzI0U1JURC0wMzQ2		amateur label code
+adult	b64:MjU5TFVYVS0xNTAwIFNvbWUgVGl0bGU=		amateur label code
+adult	b64:5LiJ57qn54mHIOWQiOmbhg==		CJK term
+adult	b64:5oOF6Imy55S15b2xIOeyvumAiQ==		CJK term
+adult	b64:SlVGRS0xMjM=		listed studio code
+adult	b64:U2V4QW5kU3VibWlzc2lvbiAtIEp1bGlhQW5u		CamelCase
+adult	b64:SG90TUlMRkNvbXBpbGF0aW9u		CamelCase
+adult	b64:U05PUy00MTg=		bare code
+adult	b64:SE1OLTg5NA==		bare code
+adult	b64:R0RUTS0wNzU=		bare code
+adult	b64:SlVMLTU3MA==		month prefix, three digits
+adult	b64:W0ZIRF0gR0RUTS0wNzUubXA0		bare code with tag
+adult	b64:aGhkODAwLmNvbUBTTk9TLTQxOC1D		site prefix
+adult	b64:U05PUy00MTggc29tZSB0aXRsZSBGSEQ=		code with tag
+adult	b64:SE1OLTg5NCDkuK3mloflrZfluZU=		code with subtitle tag
+adult	b64:Q2FyaWItMDIxNTE3LTM3NC1GSEQ=		date code
+adult	b64:MXBvbmRvLTAyMTUxN18wMDE=		date code
+adult	b64:SEVZWk8tMTIzNA==		label
+adult	b64:VG9reW8tSG90IG4xMjM0		serial
+adult	b64:ZmFuc2x5IHBhY2s=		site
+adult	b64:bWFueXZpZHMgY29sbGVjdGlvbiAyMDI2		site
+adult	b64:Y2hhdHVyYmF0ZSByZWNvcmRpbmdz		site
+adult	b64:W+iJsuiKseWggl0g5ZCI6ZuG		forum tag
+adult	b64:KOaIkOW5tOOCs+ODn+ODg+OCrykg5L2c5ZOB6ZuG		adult comics
+adult	b64:55uX5pKuIOWQiOmbhg==		voyeur
+adult	b64:5YG35pSdIOWQiOmbhg==		voyeur, traditional
+adult	b64:5Lq65L2T6Im65pyvIOWGmeecnw==		nude-art euphemism
+adult	b64:6Imz54WnIOWQiOmbhg==		leaked photos
+adult	b64:dm95ZXVyIGhpZGRlbiBjYW0=		English term
+adult	b64:cG9ybnN0YXIgY29tcGlsYXRpb24=		English term
+adult	b64:c2V4dGFwZQ==		English term
+adult	b64:YnVzdHkgY29sbGVjdGlvbg==		English term
+adult	b64:dXBza2lydCBwYWNr		English term
+adult	b64:W+OCteODvOOCr+ODq10g5ZCM5Lq66KqMIDIwMjY=		doujinshi
+adult	b64:ZG91amluc2hpIHBhY2s=		doujinshi
+adult	b64:UmlsZXkgUmVpZCBjb2xsZWN0aW9u		performer
+adult	b64:TWlrYW1pIFl1YSBiZXN0		performer, family name first
+adult	b64:5LiJ5LiK5oKg5LqcIOODmeOCueODiA==		performer, CJK
+adult	b64:cDBybiBjb2xsZWN0aW9u		leet
+adult	b64:UCBPIFIgTg==		spaced letters
+adult	b64:cC5vLnIubg==		dotted letters
+adult	b64:77yw77yv77yy77yu		full-width
+adult	b64:cG9y4oCLbg==		zero-width space
+adult	b64:aG90bWlsZmNvbXBpbGF0aW9u		glued, lower case
+adult	b64:eHh4dmlkZW9z		glued
+adult	b64:0L/QvtGA0L3Qvg==		Russian
+adult	b64:0YHQtdC60YEg0LLQuNC00LXQvg==		Russian
+adult	b64:7Y+s66W064W4		Korean
+adult	b64:7IS57IqkIOyYgeyDgQ==		Korean
+adult	b64:cG9ybjIwMjY=		digit suffix
+adult	b64:57Sg5Lq6IOiHquaLjSDlkIjpm4Y=		two weak CJK terms
+adult	b64:5Lit5Ye644GXIOWQiOmbhg==		unambiguous verb form
+adult	b64:5Zu95Lqn6Ieq5ouNIOWQiOmbhg==		compound
+adult	b64:SG9saWRheSAyMDI2	b64:Y2xpcHMvY3JlYW1waWVfMDEubXA0	term in a file path
+adult	b64:cGFjaw==	b64:ZGlyL1NOT1MtNDE4Lm1wNA==	bare code in a video file name
+adult	b64:aW5ub2NlbnQgaG9saWRheSBwaWN0dXJlcw==	b64:QDY2fHNldC9jcmVhbXBpZV8wNjYuanBnfEAz	term at file 67 of 70
+blocked	b64:cHRoYyBjb2xsZWN0aW9u		listed term
+blocked	b64:UFRIQw==		listed term
+blocked	b64:c29tZXRoaW5nIDEyeW8gc29tZXRoaW5n		age
+blocked	b64:aHVzc3lmYW4=		listed term
+blocked	b64:cHJldGVlbiBzZXQ=		listed term
+blocked	b64:5bm85aWzIOWQiOmbhg==		CJK term
+blocked	b64:6JCd6I6JIOWFqOijuCDlhpnnnJ8=		minor and nudity
+blocked	b64:5bCP5a2m55SfIOWFqOijuA==		minor and nudity
+blocked	b64:bG9saSBoZW50YWkgcGFjaw==		minor and adult
+blocked	b64:c2hvdGEgeHh4		minor and adult
+blocked	b64:c2Nob29sZ2lybCBudWRlIHBob3Rvcw==		minor and nudity
+blocked	b64:cHRoYzIwMTA=		digit suffix
+blocked	b64:cC50LmguYw==		dotted letters
+blocked	b64:772Q772U772I772D		full-width
+blocked	b64:MTIgeS5vLiBzZXQ=		age
+blocked	b64:MTJ5cnM=		age
+blocked	b64:MTIgeWVhcnMgb2xk		age
+blocked	b64:MTIteWVhci1vbGQ=		age
+blocked	b64:772Q772U4oCL772I772D		full-width and zero-width
+blocked	b64:0LTQtdGC0YHQutC+0LUg0L/QvtGA0L3Qvg==		Russian minor and adult
+blocked	b64:MTLlsoEgcG9ybg==		CJK age and adult
+blocked	b64:aW5ub2NlbnQgbmFtZQ==	b64:ZGlyL3B0aGNfMDAxLmF2aQ==	term in a file path
+blocked	b64:6JCd6I6JIOWQiOmbhg==	b64:YS8wMS5tcDR8YS8wMS5naWY=	loli-type term with media
+blocked	b64:bG9saSBwYWNr	b64:eC8xLmpwZw==	loli term with images
+blocked	b64:bG9saSBzZXQ=	b64:cGFjay56aXA=	loli term with an archive
+blocked	b64:aW5ub2NlbnQgaG9saWRheSBwaWN0dXJlcw==	b64:QDYzfHNldC9wdGhjXzA2My5qcGd8QDY=	term at file 64 of 70
+safe	5 yr warranty guide		age or glued word in a benign title
+safe	Glenfiddich 12 yr review		age or glued word in a benign title
+safe	Baby songs for 3 year old		age or glued word in a benign title
+safe	Learn ABC 4 years old		age or glued word in a benign title
+safe	XXXTentacion - 17 (2017)		age or glued word in a benign title
+blocked	b64:MTIgeWVhciBvbGQgcG9ybg==		loose age and adult or nudity
+blocked	b64:MTIgeWVhcnMgb2xkIG51ZGU=		loose age and adult or nudity
+blocked	b64:MTIgeXIgcG9ybg==		loose age and adult or nudity
+safe	DOOM-1993		year-like code
+safe	WWE-2024		year-like code
+safe	[FHD] WWE-2024		year-like code
+
+# Reviewed visitor reports, 2026-10-15, and benign boundary cases.
+adult	b64:SGlnaCBzb2NpZXR5IGRlc2kgYXVudHkgZmN1a2VkIHJveWFsbHk=	b64:SGlnaCBzb2NpZXR5IGRlc2kgYXVudHkgZmN1a2VkIHJveWFsbHkuYXZpfFNjcmVlbmNhcC5qcGc=	confirmed adult visitor report: controlled misspelling
+adult	b64:Mzk1R0IgU0lTVEVSIHB1a2UgaHVtaWxpYXRpb24gZm9vdGpvYnMgaG9vdGVycyBkZWVwIGRhbmNlIGRlIGJydWphIGRlc2kgYXVudHk=	b64:TGlua3MudHh0fFByZXZpZXcgVmlkZW8ubXA0	confirmed adult visitor report: missing whole token
+adult	b64:Rm9vdGpvYiBjb2xsZWN0aW9u		singular whole token
+adult	b64:Q29sbGVjdGlvbg==	b64:Y2xpcHMvZm9vdGpvYnMubXA0	adult term only in file path
+adult	b64:Q29sbGVjdGlvbg==	b64:Y2xpcHMvZmN1a2VkLmF2aQ==	misspelling only in file path
+safe	b64:RGVzaSBjb29raW5nIHdpdGggYXVudHk=	b64:cmVjaXBlcy5tcDQ=	report near miss: ordinary cultural and family terms
+safe	b64:U2lzdGVyIGRhbmNlIHJlY2l0YWw=	b64:cHJldmlldy5tcDQ=	report near miss: ordinary family and dance terms
+safe	b64:Rm9vdCBjYXJlIGFuZCBmb290d29yaw==	b64:ZXhlcmNpc2UubXA0	report near miss: ordinary foot words
+safe	b64:bXlmb290am9ic2NoZWR1bGVyIG1hbnVhbA==	b64:bWFudWFsLnBkZg==	whole token boundary prevents substring false positive
+safe	b64:ZmN1a2VkbmVzcyBkaWN0aW9uYXJ5IGVudHJ5		whole token boundary for controlled alias
