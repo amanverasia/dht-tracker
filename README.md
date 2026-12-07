@@ -2,7 +2,8 @@
 
 DHT Tracker shows how a node finds its way through BitTorrent’s distributed hash table (DHT). Step through an 8-bit teaching model on the original Observatory ring in the browser, then compare it with a real 160-bit lookup from the bundled Go collector.
 
-- [Open the lookup lab](https://amanverasia.github.io/dht-tracker/)
+- [Open the offline-capable lookup lab](https://amanverasia.github.io/dht-tracker/)
+- [Open the live network with the hosted collector](https://amanverasia.github.io/dht-tracker/?feed=https%3A%2F%2Fdht-feed.esdy.cc%2Fapi%2Flatest)
 - [Download the offline HTML or the Go collector](https://github.com/amanverasia/dht-tracker/releases/latest)
 - [Read the Codex Evidence Pack](docs/codex-evidence/README.md)
 

@@ -75,3 +75,9 @@ The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the probl
 
 - Caddy's default sorting put the original 404 response ahead of the reverse proxy. Codex corrected the setup guide to use mutually exclusive path and fallback routes.
 - A local Caddy process forwarded the Pages origin to the Go feed. The endpoint returned the correct CORS header and a real Mainline report with 9 replies across 16 queries. The fallback returned 404. This was an HTTP loopback test. The EC2 instance, public TLS certificate, and judge-facing feed still need provisioning and verification.
+
+## Public Mainline feed · December 7, 2026
+
+- Deployed the verified Linux Arm64 release on the maintainer’s Oracle VM. The collector and connector run as two separate services. A dedicated Cloudflare Tunnel publishes only the snapshot path.
+- The public HTTPS path returned 200 and the GitHub Pages CORS header. An automated Chromium visit from the deployed Pages origin rendered 10 real replies across 16 queries. The tunnel returned 404 on the hostname root and the original Observatory returned 200 independently.
+- [Open the verified live view](https://amanverasia.github.io/dht-tracker/?feed=https%3A%2F%2Fdht-feed.esdy.cc%2Fapi%2Flatest) · [Public aggregate feed](https://dht-feed.esdy.cc/api/latest)
