@@ -107,3 +107,16 @@ The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the probl
 - The lab and Observatory test suites, Vite build, bundle checks, and Go vet passed. This pass used GPT‑6.2‑Sol at medium reasoning effort.
 
 [Judge entry point](https://dht-tracker.esdy.cc/#ring) · [Hosted Lookup Lab](https://dht-tracker.esdy.cc/lab)
+
+## Lookup Lab ring alignment · December 7, 2026
+
+- Compared both public views in the browser. The Lab ring sat left of the viewport center and its synthetic activity made a thick band around the full circle. The live Ring was centered and showed sparse peaks, referral curves, and discovery ticks.
+- Centered the hosted Lab ring, sized it to the desktop Observatory proportions, and aligned its navigation and toolbar placement. The seeded background now has quiet slices, activity peaks, faint referral curves, and ticks from the opening round. The numbered lookup replay still follows the selected scenario.
+- Chromium verified the ring center and round controls at 320, 390, 768, 1025, and 1280 px. At 1280 × 800, the rendered Lab center was (640, 425) with a radius of 190 px. The standalone lab advanced offline with zero network requests. The hosted navigation and shared appearance smoke test passed.
+- The 12 lab tests, 450 Observatory frontend tests, both Go suites and vet runs, both frontend builds, and the Observatory bundle limits passed. The public host served matching CSS and JavaScript and the updated Lab markup after the deployment. The Observatory health check passed. Codex used GPT‑6.2‑Sol at medium reasoning effort.
+
+## Shared Observatory header · December 7, 2026
+
+- The hosted Lab now uses the Observatory shell and the same header component as Ring, Graph, and Stats. Search, command palette, terminal, Settings, About, and the first-visit hint come from that shared header. The active view and simulation indicator identify the Lab.
+- Desktop Chromium verified identical header controls and search-field bounds, then stepped the simulation and switched themes before returning to Graph. At 390 px, the Lab stayed below the wrapped header and Step sent two simulated queries. The standalone file opened Settings and stepped the simulation with zero HTTP requests.
+- Both JavaScript and Go suites, Go vet, the builds, and the Observatory bundle limits passed. After deployment, both public URLs referenced the verified shared assets and the health check passed. Codex used GPT‑6.2‑Sol at medium reasoning effort.

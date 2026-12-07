@@ -9,15 +9,27 @@ const labRingFrame = (() => {
   // teaching ID is the high byte, so the low byte is zero.
   const sliceOf = id => Math.floor(id * SLICES / 256);
 
+  // Simulate a short crawl window: most slices are quiet and a few active
+  // regions send referrals across the keyspace. Keep this backdrop stable
+  // while the foreground lookup advances from round to round.
   let seed = 971;
-  const background = Float32Array.from({ length: SLICES }, (_, slice) => {
+  function random() {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    const uniform = seed / 4294967296;
-    const offset = Math.abs(slice - 355);
-    const distance = Math.min(offset, SLICES - offset);
-    const hotspot = Math.max(0, 1 - distance / 9) * 38;
-    return 2 + Math.round(uniform * uniform * 11 + hotspot);
-  });
+    return seed / 4294967296;
+  }
+  const background = Float32Array.from({ length: SLICES }, () => random() < 0.16 ? 1 : 0);
+  const backgroundChords = [];
+  const backgroundTicks = [];
+  for (const center of [345, 22, 67, 102, 158, 246, 279]) {
+    for (let i = 0; i < 7; i++) {
+      const a = (center + Math.floor(random() * 20) - 10 + SLICES) % SLICES;
+      const b = Math.floor(random() * SLICES);
+      background[a] += Math.round(110 * random() ** 6);
+      background[b] += 1;
+      backgroundChords.push({ a, b });
+      if (i % 3 === 0) backgroundTicks.push({ s: a });
+    }
+  }
 
   function scaleActivity(activity) {
     const peak = Math.log1p(Math.max(...activity));
@@ -67,7 +79,12 @@ const labRingFrame = (() => {
       // The Observatory's aggregator scales its frame with log1p against
       // the busiest slice. The lab has no wall-clock collection interval.
       const slices = scaleActivity(activity);
-      return { slices, trace: { target: sliceOf(target), hops: hops.slice() }, chords: chords.slice(), ticks: ticks.slice() };
+      return {
+        slices,
+        trace: { target: sliceOf(target), hops: hops.slice() },
+        chords: [...backgroundChords, ...chords],
+        ticks: [...backgroundTicks, ...ticks],
+      };
     });
   }
 

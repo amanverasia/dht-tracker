@@ -60,10 +60,10 @@ const ringMath = (() => {
   // ringGeometry centres the ring in the band between the top bar's bottom
   // edge (top) and the bottom reserve, shrinking it when the waves and labels
   // would not fit, so the 0x00 label is never under the top bar.
-  function ringGeometry(W, H, top, safeBottom = 0) {
+  function ringGeometry(W, H, top, safeBottom = 0, layoutWidth = W) {
     const bottom = H - ringBottomReserve(W, H) - safeBottom
     const k = 1 + RING_AMP
-    const base = Math.min(W, H) * (W <= 1024 ? 0.36 : 0.3)
+    const base = Math.min(W, H) * (layoutWidth <= 1024 ? 0.36 : 0.3)
     const fitV = (bottom - top - LABEL_ABOVE - LABEL_BELOW) / (2 * k)
     const fitW = (W / 2 - 8) / k
     const R = Math.max(20, Math.min(base, fitV, fitW))

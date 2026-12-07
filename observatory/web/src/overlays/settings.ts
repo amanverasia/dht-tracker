@@ -96,7 +96,7 @@ export function show(initialTab: SettingsTab = 'appearance', hooks: { onClose: (
         h('div', { class: 'settings-card' },
           h('h4', {}, 'Theme'),
           h('p', { class: 'settings-desc' }, 'Select your preferred instrument palette across every view, chart, and terminal.'),
-          h('div', { class: 'seg-grid' },
+          h('div', { class: 'seg-grid', role: 'group', 'aria-label': 'Theme' },
             ...choices.map(c => segBtn(`${THEME_META[c].icon} ${THEME_META[c].label}`, s.theme === c, () => { updateSettings({ theme: c }); render() })),
           ),
           h('span', { class: 'settings-sublabel' }, 'System mode pair (used when Theme is set to System):'),

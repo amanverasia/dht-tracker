@@ -15,12 +15,7 @@ const hosted = process.argv[2] === '--hosted';
 const dist = path.join(root, hosted ? 'observatory/web/dist' : 'dist');
 fs.mkdirSync(dist, { recursive: true });
 const fonts = faces.map(([name, weight, file]) => {
-  const source = path.join(fontDir, file);
-  if (hosted) {
-    fs.mkdirSync(path.join(dist, 'lab-fonts'), { recursive: true });
-    fs.copyFileSync(source, path.join(dist, 'lab-fonts', file));
-  }
-  const url = hosted ? `/lab-fonts/${file}` : 'data:font/woff2;base64,' + fs.readFileSync(source).toString('base64');
+  const url = 'data:font/woff2;base64,' + fs.readFileSync(path.join(fontDir, file)).toString('base64');
   return `@font-face{font-family:"${name}";font-style:normal;font-weight:${weight};font-display:swap;src:url(${url}) format("woff2");}`;
 });
 const license = ['IBM-Plex-Mono-OFL.txt', 'Source-Serif-4-OFL.txt'].map(file =>
@@ -28,17 +23,18 @@ const license = ['IBM-Plex-Mono-OFL.txt', 'Source-Serif-4-OFL.txt'].map(file =>
 const styles = [...fonts, read('themes.css'), read('styles.css')].join('\n');
 const sources = ['engine.js', 'scenarios.js', 'ring-math.js', 'ring-frame.js', 'observatory-ring.js', 'appearance.js', 'app.js'].map(read).join('\n');
 if (hosted) {
-  const nav = '<nav aria-label="Views"><a href="/#ring">◯ Ring</a><a href="/#graph">✳ Graph</a><a href="/#stats">▤ Stats</a><a href="/lab" aria-current="page">Lookup Lab</a></nav>';
-  const html = read('index.html')
-    .replace('<!-- STYLES -->', '<!--\n' + license + '\n-->\n<link rel="stylesheet" href="/lab.css">')
-    .replace('<!-- SCRIPTS -->', '<script src="/lab.js" defer></script>')
-    .replace('data-local="false"', 'data-local="false" data-hosted-lab')
-    .replace('<span>Mainline</span>', '<span>Estudely</span>')
-    .replace('<nav aria-label="Workspace">', nav + '<nav aria-label="Workspace" hidden>')
-    .replace(/    <a class="observatory-link"[^\n]*\n/, '')
-    .replace('<title>DHT Tracker</title>', '<title>Lookup Lab · DHT Tracker</title>');
+  const template = read('index.html');
+  const content = template.slice(template.indexOf('  <main>'), template.indexOf('  <dialog'))
+    .replace('<main>', '<main id="lens" data-lab tabindex="-1" aria-label="Lookup Lab">')
+    .replace('</main>', '')
+    .replace('</footer>', '</footer>\n  </main>');
+  const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
+    .replace(/<title>.*?<\/title>/, '<title>Lookup Lab · Estudely DHT Tracker</title>')
+    .replace('</head>', '<link rel="stylesheet" href="/lab.css">\n</head>')
+    .replace('<body>', '<body data-hosted-lab>')
+    .replace('<div id="app"></div>', () => '<div id="app">\n' + content + '</div>\n<script src="/lab.js" defer></script>');
   fs.writeFileSync(path.join(dist, 'lab.html'), html);
-  fs.writeFileSync(path.join(dist, 'lab.css'), styles);
+  fs.writeFileSync(path.join(dist, 'lab.css'), '@scope (#lens[data-lab]) {\n' + read('styles.css') + '\n}');
   fs.writeFileSync(path.join(dist, 'lab.js'), sources);
 } else {
   const html = read('index.html')

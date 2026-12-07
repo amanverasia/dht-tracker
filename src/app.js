@@ -257,6 +257,10 @@
     mode('live');
     form.requestSubmit();
   }
-  appearance.mount(refreshRings);
+  if (document.body.hasAttribute('data-hosted-lab')) {
+    window.addEventListener('settingschange', refreshRings);
+  } else {
+    appearance.mount(refreshRings);
+  }
   updateScenario();
 })();

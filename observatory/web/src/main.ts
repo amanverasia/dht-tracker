@@ -24,6 +24,8 @@ const app = document.getElementById('app') as HTMLElement
 const store = new Store()
 // Skip link, then the HUD (inserted before <main> below), then the view.
 const { main: lensRoot } = mountShell(app)
+const isLab = lensRoot.hasAttribute('data-lab')
+const labTitle = document.title
 
 // The view comes from the URL (#ring, #graph, #stats), then the last one used.
 function remembered(): LensName {
@@ -69,6 +71,7 @@ function applyKiosk(on: boolean, updateUrl = false) {
 const syncTitle = () => {
   const cur = lenses.current()
   const r = parseHash(location.hash)
+  if (isLab && !r.torrent && !r.overlay) document.title = labTitle
   if (!cur || r.torrent || r.overlay) return
   document.title = titleFor(cur, cur === 'stats' && statsView ? parseHash(statsView.hash()) : cur === 'ring' ? { key: ringView?.key() } : {})
 }
@@ -132,12 +135,14 @@ const lenses = lensSwitch({
 
 // Choosing a view goes through the URL, so the back button moves between views.
 const go = (name: LensName) => {
-  if (lensFromHash(location.hash) === name || (location.hash === '' && name === lenses.current())) void lenses.switchTo(name)
+  if (isLab) location.assign(`/#${name}`)
+  else if (lensFromHash(location.hash) === name || (location.hash === '' && name === lenses.current())) void lenses.switchTo(name)
   else location.hash = name
 }
 // The URL shows #about while the overlay is open; closing it puts the
 // view's own hash back (or the bare URL on the ring), without new history.
 const viewURL = () => {
+  if (isLab) return location.pathname + location.search
   const cur = lenses.current() ?? initial
   if (cur === 'stats' && statsView) return statsView.hash()
   if (cur === 'ring') return (ringView?.key() || kioskOn) ? ringHash(ringView?.key(), kioskOn) : location.pathname + location.search
@@ -190,6 +195,10 @@ const followURL = () => {
   if (route.torrent) { activeOverlay = undefined; hud?.hideHint(); void openDetail(route.torrent, { restoreURL: viewURL(), deepLink: true }); return }
   if (route.overlay) { showOverlay(route.overlay, false); return }
   activeOverlay = undefined
+  if (isLab) {
+    if (route.lens) location.replace('/' + location.hash)
+    return
+  }
   const lens = route.lens ?? 'ring'
   applyKiosk(Boolean((lens === 'ring' || lens === 'graph') && route.kiosk))
   if (lens === 'ring') {
@@ -216,9 +225,11 @@ window.addEventListener('popstate', onNavigate)
 // The view a visit lands on leaves focus alone, so Tab starts at the top
 // bar; views switched to later take focus.
 let landed = false
-applyKiosk(Boolean((initial === 'ring' || initial === 'graph') && pendingRoute.kiosk))
-document.documentElement.dataset.lens = initial
-void lenses.switchTo(initial).then(() => { landed = true })
+if (!isLab) {
+  applyKiosk(Boolean((initial === 'ring' || initial === 'graph') && pendingRoute.kiosk))
+  document.documentElement.dataset.lens = initial
+  void lenses.switchTo(initial).then(() => { landed = true })
+}
 
 function openPalette() {
   void import('./overlays/palette').then(m => m.show({
@@ -274,9 +285,11 @@ app.append(kioskExit)
 
 hud = mountHud(app, store, {
   lens: () => lenses.current() ?? initial,
+  simulation: isLab,
   onLens: go,
   onSearch: q => {
-    if (lenses.current() === 'stats' && statsView) statsView.search(q)
+    if (isLab) location.assign('/' + statsHash({ query: q }))
+    else if (lenses.current() === 'stats' && statsView) statsView.search(q)
     else location.hash = statsHash({ query: q })
   },
   onAbout: showAbout,
@@ -289,6 +302,7 @@ hud = mountHud(app, store, {
 if (startWithAbout) showAbout()
 else if (startOverlay) showOverlay(startOverlay, true)
 else if (startTorrent) void openDetail(startTorrent, { restoreURL: viewURL(), deepLink: true })
+else if (isLab && pendingRoute.lens) followURL()
 
 // Lazy-load the 4-channel ink-drum seismograph strip only when enabled in Settings.
 let seismo: { destroy(): void } | undefined
@@ -307,6 +321,8 @@ const syncSeismograph = () => {
     seismo = undefined
   }
 }
-window.addEventListener('settingschange', syncSeismograph)
-syncSeismograph()
-conn = connect(store, { wsUrl: `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`, pollUrl: '/api/live?lite=1' })
+if (!isLab) {
+  window.addEventListener('settingschange', syncSeismograph)
+  syncSeismograph()
+  conn = connect(store, { wsUrl: `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`, pollUrl: '/api/live?lite=1' })
+}

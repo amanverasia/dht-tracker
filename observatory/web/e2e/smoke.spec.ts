@@ -82,15 +82,27 @@ test('Lookup Lab shares the Observatory navigation and appearance', async ({ pag
     }
   })
   await page.goto('/#ring')
+  const header = page.getByRole('banner')
+  await expect(header.getByRole('status')).toHaveText('live')
+  const controls = header.getByRole('button')
+  const liveControls = await controls.allTextContents()
+  const search = header.getByRole('searchbox')
+  await page.evaluate(() => document.fonts.ready.then(() => undefined))
+  const liveSearch = await search.boundingBox()
   await page.getByRole('link', { name: 'Lookup Lab' }).click()
   await expect(page).toHaveURL(/\/lab$/)
+  await expect(header.getByRole('status')).toHaveText('simulation')
+  await expect(header.getByRole('link', { name: 'Lookup Lab' })).toHaveAttribute('aria-current', 'page')
+  expect(await controls.allTextContents()).toEqual(liveControls)
+  await page.evaluate(() => document.fonts.ready.then(() => undefined))
+  expect(await search.boundingBox()).toEqual(liveSearch)
   await expect(page.locator('html')).toHaveAttribute('data-palette', 'blueprint')
   await page.getByRole('button', { name: 'Next round' }).click()
   await expect(page.locator('#round')).not.toHaveText(/^0\b/)
-  await page.getByRole('button', { name: /Settings/ }).click()
+  await header.getByRole('button', { name: 'Open settings' }).click()
   await page.getByRole('group', { name: 'Theme', exact: true }).getByRole('button', { name: /VT320 Amber/ }).click()
   await page.keyboard.press('Escape')
-  await page.getByRole('link', { name: /Graph/ }).click()
+  await header.getByRole('button', { name: /Graph/ }).click()
   await expect(page).toHaveURL(/\/#graph$/)
   await expect(page.locator('html')).toHaveAttribute('data-palette', 'vt320')
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('dhtviz.settings.v1')!).weather)).toBe(false)
@@ -99,6 +111,18 @@ test('Lookup Lab shares the Observatory navigation and appearance', async ({ pag
 
 test.describe('phone viewport', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+
+  test('places the Lookup Lab below the shared header', async ({ page }) => {
+    await page.goto('/lab')
+    const header = page.getByRole('banner')
+    await expect(header.getByRole('status')).toHaveText('simulation')
+    await expect(header.getByRole('searchbox')).toBeVisible()
+    const step = page.getByRole('button', { name: 'Next round' })
+    await step.click()
+    expect((await step.boundingBox())!.y).toBeGreaterThanOrEqual((await header.boundingBox())!.height)
+    await expect(page.locator('#query-count')).toHaveText('2')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+  })
 
   test('has no horizontal scroll and shows the ring', async ({ page }) => {
     const errors = watchErrors(page)

@@ -157,8 +157,8 @@ const observatoryRing = (() => {
       if (W && H) {
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
-        // The app lays out controls below the canvas, outside the ring's drawing area.
-        viewport = ringGeometry(W, H, 0, -ringBottomReserve(W, H));
+        // The lab lays out its controls and legend outside the canvas.
+        viewport = ringGeometry(W, H, 0, -ringBottomReserve(W, H), document.documentElement.clientWidth);
       }
       schedule();
     }

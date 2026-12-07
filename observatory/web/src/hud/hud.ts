@@ -16,6 +16,7 @@ type Lens = 'ring' | 'graph' | 'stats'
 
 interface Callbacks {
   lens: () => Lens
+  simulation?: boolean
   onLens: (l: Lens) => void
   onSearch: (q: string) => void
   onAbout: () => void
@@ -107,6 +108,9 @@ export function mountHud(app: HTMLElement, store: Store, cb: Callbacks): Hud {
     hud.dataset.lens = l
   }
   const setLens = (l: Lens) => { syncLens(l); cb.onLens(l) }
+  if (cb.simulation) {
+    for (const button of [ringBtn, graphBtn, statsBtn]) button.setAttribute('aria-pressed', 'false')
+  }
   ringBtn.addEventListener('click', () => setLens('ring'))
   graphBtn.addEventListener('click', () => setLens('graph'))
   statsBtn.addEventListener('click', () => setLens('stats'))
@@ -131,7 +135,8 @@ export function mountHud(app: HTMLElement, store: Store, cb: Callbacks): Hud {
   termBtn.addEventListener('click', () => { if (cb.onTerminal) cb.onTerminal(); else location.hash = '#terminal' })
   const settingsBtn = h('button', { type: 'button', class: 'settings-btn', title: 'Settings: themes, overlays, sound & time (,)', 'aria-label': 'Open settings' }, '⚙ Settings')
   settingsBtn.addEventListener('click', () => { if (cb.onSettings) cb.onSettings(); else location.hash = '#settings' })
-  const status = h('span', { class: 'status', 'data-state': store.status, role: 'status' }, STATUS_TEXT[store.status])
+  const status = h('span', { class: 'status', 'data-state': cb.simulation ? 'simulation' : store.status, role: 'status' },
+    cb.simulation ? 'simulation' : STATUS_TEXT[store.status])
   const retryBtn = h('button', { type: 'button', class: 'retry-now', hidden: true }, 'Retry now')
   retryBtn.addEventListener('click', () => cb.onRetry?.())
   const hhmmss = (ms: number) => new Date(ms).toTimeString().slice(0, 8)
@@ -139,7 +144,7 @@ export function mountHud(app: HTMLElement, store: Store, cb: Callbacks): Hud {
     st === 'offline' ? (store.lastFrameAt ? `offline · last update ${hhmmss(store.lastFrameAt)}` : 'offline · no data yet') : STATUS_TEXT[st]
   const aboutBtn = h('button', { title: 'What am I looking at?', 'aria-label': 'About this site' }, '? About')
   aboutBtn.addEventListener('click', () => cb.onAbout())
-  const lab = h('a', { href: '/lab', class: 'lab-link' }, 'Lookup Lab')
+  const lab = h('a', { href: '/lab', class: 'lab-link', 'aria-current': cb.simulation ? 'page' : undefined }, 'Lookup Lab')
   const top = h('header', { class: 'panel topbar' }, h('h1', {}, h('span', { class: 'kicker' }, 'Estudely '), 'DHT Tracker'), ringBtn, graphBtn, statsBtn, lab, form, paletteBtn, termBtn, settingsBtn, aboutBtn, status, retryBtn)
   // First visit only: one quiet line pointing at About, until opened or dismissed.
   let hint: HTMLElement | null = null
@@ -153,6 +158,35 @@ export function mountHud(app: HTMLElement, store: Store, cb: Callbacks): Hud {
     dismiss.addEventListener('click', () => { markAboutSeen(); hideHint() })
   }
   const hideHint = () => { hint?.remove(); hint = null }
+  if (hint) top.append(hint)
+  hud.append(top)
+  app.insertBefore(hud, cb.before ?? null)
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => { document.documentElement.style.setProperty('--top-h', `${top.offsetHeight}px`) }).observe(top)
+  }
+
+  let pauseFeed: (() => void) | undefined
+  // These shortcuts are available anywhere the header is mounted.
+  document.addEventListener('keydown', e => {
+    if (!hud.isConnected || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return
+    if (typing(e.target) || document.querySelector('dialog[open]')) return
+    const act: Record<string, (() => void) | undefined> = {
+      '/': () => input.focus(),
+      r: () => setLens('ring'),
+      g: () => setLens('graph'),
+      s: () => setLens('stats'),
+      t: () => { cycleTheme() },
+      ',': () => settingsBtn.click(),
+      '`': () => termBtn.click(),
+      p: pauseFeed,
+      '?': () => cb.onAbout(),
+    }
+    const fn = act[e.key]
+    if (!fn) return
+    e.preventDefault()
+    fn()
+  })
+  if (cb.simulation) return { setLens: syncLens, hideHint }
 
   // KPIs + funnel. Each number has a definition: as a tooltip on its row,
   // and in a "what these mean" disclosure that keyboard and touch reach.
@@ -227,6 +261,7 @@ export function mountHud(app: HTMLElement, store: Store, cb: Callbacks): Hud {
   // the pointer is over the feed, a row has focus, or it is paused; a pill
   // says how many rows wait and shows them on click.
   const pauseBtn = h('button', { class: 'feed-pause', 'aria-pressed': 'false' }, '❚❚ pause')
+  pauseFeed = () => pauseBtn.click()
   const pill = h('button', { class: 'feed-pill', hidden: true })
   const watchInput = h('input', { type: 'search', class: 'feed-watch', placeholder: 'watch filter…', 'aria-label': 'Filter live stream', maxlength: 80 }) as HTMLInputElement
   // Category chips filter what is shown, not what is collected. '' is All.
@@ -306,37 +341,8 @@ export function mountHud(app: HTMLElement, store: Store, cb: Callbacks): Hud {
     sheetBtns[open]?.focus()
   })
 
-  // Keyboard shortcuts (listed in About): / search, r g s views, t theme,
-  // p pause the feed, ? About. Ignored while typing, with a modifier held, or under a dialog.
-  document.addEventListener('keydown', e => {
-    if (!hud.isConnected || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return
-    if (typing(e.target) || document.querySelector('dialog[open]')) return
-    const act: Record<string, () => void> = {
-      '/': () => input.focus(),
-      r: () => setLens('ring'),
-      g: () => setLens('graph'),
-      s: () => setLens('stats'),
-      t: () => { cycleTheme() },
-      ',': () => settingsBtn.click(),
-      '`': () => termBtn.click(),
-      p: () => pauseBtn.click(),
-      '?': () => cb.onAbout(),
-    }
-    const fn = act[e.key]
-    if (!fn) return
-    e.preventDefault()
-    fn()
-  })
-
-  if (hint) top.append(hint)
-  hud.append(top, kpis, tabs, sparks, feed, sheet, footer)
-  app.insertBefore(hud, cb.before ?? null)
-
-  // Panels below the top bar are placed from its measured height, since it
-  // wraps onto several rows on narrow screens.
+  hud.append(kpis, tabs, sparks, feed, sheet, footer)
   if (typeof ResizeObserver !== 'undefined') {
-    // Set on <html> so the Stats view (outside the HUD) can sit below the bar too.
-    new ResizeObserver(() => { document.documentElement.style.setProperty('--top-h', `${top.offsetHeight}px`) }).observe(top)
     const sheets = new ResizeObserver(syncSheetHeight)
     for (const p of Object.values(panels)) sheets.observe(p)
   }

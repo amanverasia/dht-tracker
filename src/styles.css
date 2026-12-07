@@ -32,14 +32,6 @@ code { font: inherit; color: var(--blue); }
 .topbar h1 span { font-weight: 400; color: var(--muted); }
 .observatory-link { white-space: nowrap; }
 .topbar nav, .controls { display: flex; align-items: center; gap: 6px; }
-[data-hosted-lab] .topbar nav { flex-wrap: wrap; }
-[data-hosted-lab] .topbar nav a {
-  display: inline-flex; align-items: center; min-height: 28px; padding: 3px 8px;
-  color: inherit; border: 1px solid var(--hair); border-radius: 3px; text-decoration: none;
-}
-[data-hosted-lab] .topbar nav a:hover, [data-hosted-lab] .topbar nav [aria-current] {
-  border-color: var(--ink); background: color-mix(in srgb, var(--ink) 14%, transparent);
-}
 .source-state { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; white-space: nowrap; }
 .source-state::before { content: ""; inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--blue); }
 .source-state[data-live="true"]::before { background: var(--rust); }
@@ -141,3 +133,5 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
   .readouts { display: grid; grid-template-columns: 1fr 1fr; }
   dialog { padding: 13px; }
 }
+
+#lab .controls { margin-bottom: 6px; }
