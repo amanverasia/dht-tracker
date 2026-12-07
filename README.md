@@ -3,9 +3,8 @@
 DHT Tracker visualizes BitTorrent’s distributed hash table (DHT). The full Observatory shows live traffic on the 160-bit Ring, a peer Graph, historical Stats, and a rolling torrent feed. The standalone lookup lab lets you step through an 8-bit model of the same protocol.
 
 - [Open the full live Observatory](https://dht-tracker.esdy.cc/#ring)
-- [Graph](https://dht-tracker.esdy.cc/#graph) · [Stats](https://dht-tracker.esdy.cc/#stats) · [Torrent feed](https://dht-tracker.esdy.cc/#stats/torrents)
-- [Open the offline-capable lookup lab](https://amanverasia.github.io/dht-tracker/)
-- [Open the live network with the hosted collector](https://amanverasia.github.io/dht-tracker/?feed=https%3A%2F%2Fdht-feed.esdy.cc%2Fapi%2Flatest)
+- [Graph](https://dht-tracker.esdy.cc/#graph) · [Stats](https://dht-tracker.esdy.cc/#stats) · [Torrent feed](https://dht-tracker.esdy.cc/#stats/torrents) · [Lookup Lab](https://dht-tracker.esdy.cc/lab)
+- [Open the standalone lab on GitHub Pages](https://amanverasia.github.io/dht-tracker/)
 - [Download the offline HTML or the Go collector](https://github.com/amanverasia/dht-tracker/releases/latest)
 - [Read the Codex Evidence Pack](docs/codex-evidence/README.md)
 

@@ -252,7 +252,7 @@
   }));
 
   const configuredFeed = new URLSearchParams(location.search).get('feed');
-  if (!local && configuredFeed) {
+  if (!local && !document.body.hasAttribute('data-hosted-lab') && configuredFeed) {
     field.value = configuredFeed;
     mode('live');
     form.requestSubmit();

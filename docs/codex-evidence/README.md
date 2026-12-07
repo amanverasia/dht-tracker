@@ -98,3 +98,12 @@ The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the probl
 - Codex ran this integration and verification pass with GPT‑6.2‑Sol at medium reasoning effort.
 
 [Live Observatory](https://dht-tracker.esdy.cc/#ring) · [Graph](https://dht-tracker.esdy.cc/#graph) · [Stats](https://dht-tracker.esdy.cc/#stats) · [Torrent feed](https://dht-tracker.esdy.cc/#stats/torrents)
+
+## One judge-facing site · December 7, 2026
+
+- Added the interactive Lookup Lab to the Observatory at `/lab`, with bidirectional navigation between the lab and the live Ring, Graph, and Stats. The hosted pages share the same appearance preferences. The standalone Pages build and downloadable HTML are available for offline use.
+- The Go executable embeds both pages. The hosted lab uses same-origin scripts and fonts under the Observatory's existing Content Security Policy.
+- Local and public Chromium checks traversed Ring → Lookup Lab → Graph, stepped a simulation, and verified that a palette change persisted back to the live view. The public check used a 390 px viewport and verified there was no horizontal overflow. Cloudflare's inline challenge script was blocked by the site's policy. Navigation and live data continued to work.
+- The lab and Observatory test suites, Vite build, bundle checks, and Go vet passed. This pass used GPT‑6.2‑Sol at medium reasoning effort.
+
+[Judge entry point](https://dht-tracker.esdy.cc/#ring) · [Hosted Lookup Lab](https://dht-tracker.esdy.cc/lab)

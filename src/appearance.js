@@ -9,8 +9,6 @@ const appearance = (() => {
   const lightPalettes = ['paper', 'lcd', 'mono'];
   const darkPalettes = ['midnight', 'vt320', 'phosphor', 'blueprint'];
   const fontNames = new Map([['editorial', 'Aa Editorial Serif'], ['mono', '0x Terminal Mono']]);
-  const storageKey = 'dht-tracker.appearance.v1';
-
   function settingsFrom(object) {
     const value = object ?? {};
     return {
@@ -28,6 +26,7 @@ const appearance = (() => {
 
   function mount(draw) {
     const byId = id => document.getElementById(id);
+    const storageKey = document.body.hasAttribute('data-hosted-lab') ? 'dhtviz.settings.v1' : 'dht-tracker.appearance.v1';
     let saved;
     try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch { /* Storage is optional offline. */ }
     const settings = settingsFrom(saved);
@@ -56,7 +55,10 @@ const appearance = (() => {
         button.textContent = labels.get(value);
         button.addEventListener('click', () => {
           settings[key] = value;
-          try { localStorage.setItem(storageKey, JSON.stringify(settings)); } catch { /* Storage is optional offline. */ }
+          try {
+            const stored = JSON.parse(localStorage.getItem(storageKey));
+            localStorage.setItem(storageKey, JSON.stringify({ ...stored, ...settings }));
+          } catch { /* Storage is optional offline. */ }
           apply();
         });
         group.append(button);

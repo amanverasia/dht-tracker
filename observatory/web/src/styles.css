@@ -84,6 +84,8 @@ a { color: var(--blue); }
 .topbar { top: calc(12px + var(--sat)); left: calc(12px + var(--sal)); right: calc(12px + var(--sar)); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .topbar h1 { font-size: 20px; margin-right: auto; white-space: nowrap; }
 .topbar h1 .kicker { color: var(--muted); font-weight: 400; }
+.topbar .lab-link { display: inline-flex; align-items: center; border: 1px solid var(--hair); border-radius: 3px; padding: 3px 8px; color: inherit; text-decoration: none; }
+.topbar .lab-link:hover { border-color: var(--ink); }
 .topbar form { display: flex; gap: 6px; }
 .topbar input { border: 1px solid var(--hair); background: var(--paper); border-radius: 3px; padding: 3px 8px; width: 220px; }
 .status { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; }
@@ -286,6 +288,7 @@ dialog.about .learn-target h3 { box-shadow: -4px 0 0 var(--rust); padding-left: 
   .hud > .footer .footer-credit a { display: inline; padding: 0; }
   /* Touch targets: at least 44 px (WCAG 2.5.8 and platform guidance). */
   button, select, .topbar input { min-height: 44px; }
+  .topbar .lab-link { min-height: 44px; }
   .panel-head > button, .hint .close, .detail-head .close, .feed-tools button, .feed-cats button { min-width: 44px; min-height: 44px; }
   .hud > .footer a { display: inline-block; padding: 6px 4px; }
   .hud > .footer .estudely-links a,

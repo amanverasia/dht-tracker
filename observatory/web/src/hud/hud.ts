@@ -139,7 +139,8 @@ export function mountHud(app: HTMLElement, store: Store, cb: Callbacks): Hud {
     st === 'offline' ? (store.lastFrameAt ? `offline · last update ${hhmmss(store.lastFrameAt)}` : 'offline · no data yet') : STATUS_TEXT[st]
   const aboutBtn = h('button', { title: 'What am I looking at?', 'aria-label': 'About this site' }, '? About')
   aboutBtn.addEventListener('click', () => cb.onAbout())
-  const top = h('header', { class: 'panel topbar' }, h('h1', {}, h('span', { class: 'kicker' }, 'Estudely '), 'DHT Tracker'), ringBtn, graphBtn, statsBtn, form, paletteBtn, termBtn, settingsBtn, aboutBtn, status, retryBtn)
+  const lab = h('a', { href: '/lab', class: 'lab-link' }, 'Lookup Lab')
+  const top = h('header', { class: 'panel topbar' }, h('h1', {}, h('span', { class: 'kicker' }, 'Estudely '), 'DHT Tracker'), ringBtn, graphBtn, statsBtn, lab, form, paletteBtn, termBtn, settingsBtn, aboutBtn, status, retryBtn)
   // First visit only: one quiet line pointing at About, until opened or dismissed.
   let hint: HTMLElement | null = null
   if (!aboutSeen()) {

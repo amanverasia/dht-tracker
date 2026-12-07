@@ -1034,6 +1034,9 @@ func (s *Server) staticHandler() http.Handler {
 		if r.URL.Path == embedPath {
 			p = "embed.html"
 		}
+		if p == "lab" {
+			p = "lab.html"
+		}
 		if st, err := fs.Stat(s.static, p); err == nil && st.IsDir() {
 			// Never list a directory (such as /assets/) of build files.
 			w.Header().Set("Cache-Control", "no-store")
@@ -1054,7 +1057,7 @@ func (s *Server) staticHandler() http.Handler {
 		} else {
 			w.Header().Set("Cache-Control", "no-cache")
 		}
-		if p == "index.html" || r.URL.Path == embedPath {
+		if p == "index.html" || r.URL.Path == embedPath || p == "lab.html" {
 			r2 := r.Clone(r.Context())
 			r2.URL.Path = "/"
 			if p != "index.html" {

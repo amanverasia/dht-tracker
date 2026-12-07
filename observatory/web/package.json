@@ -3,7 +3,7 @@
   "scripts": {
     "test": "vitest run",
     "dev": "vite",
-    "build": "npm run typecheck && vite build && node -e \"import('node:fs').then(f=>f.writeFileSync('dist/.gitkeep',''))\"",
+    "build": "npm run typecheck && vite build && node ../../scripts/build.js --hosted && node -e \"import('node:fs').then(f=>f.writeFileSync('dist/.gitkeep',''))\"",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "check:bundle": "node scripts/check-bundle.mjs",
     "e2e": "playwright test",

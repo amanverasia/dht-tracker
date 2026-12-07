@@ -74,6 +74,29 @@ test('the view follows the URL', async ({ page }) => {
   await expect(page.locator('canvas[aria-label^="Keyspace ring"]')).toHaveCount(0)
 })
 
+test('Lookup Lab shares the Observatory navigation and appearance', async ({ page }) => {
+  const errors = watchErrors(page)
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('dhtviz.settings.v1')) {
+      localStorage.setItem('dhtviz.settings.v1', JSON.stringify({ theme: 'blueprint', weather: false }))
+    }
+  })
+  await page.goto('/#ring')
+  await page.getByRole('link', { name: 'Lookup Lab' }).click()
+  await expect(page).toHaveURL(/\/lab$/)
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'blueprint')
+  await page.getByRole('button', { name: 'Next round' }).click()
+  await expect(page.locator('#round')).not.toHaveText(/^0\b/)
+  await page.getByRole('button', { name: /Settings/ }).click()
+  await page.getByRole('group', { name: 'Theme', exact: true }).getByRole('button', { name: /VT320 Amber/ }).click()
+  await page.keyboard.press('Escape')
+  await page.getByRole('link', { name: /Graph/ }).click()
+  await expect(page).toHaveURL(/\/#graph$/)
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'vt320')
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('dhtviz.settings.v1')!).weather)).toBe(false)
+  expect(errors).toEqual([])
+})
+
 test.describe('phone viewport', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 
