@@ -185,7 +185,8 @@ const observatoryRing = (() => {
       const previous = data;
       data = next;
       if (!previous || previous.trace.target !== next.trace.target) heights.set(next.slices);
-      const priorHops = previous ? Math.min(previous.trace.hops.length, next.trace.hops.length) : 0;
+      const priorHops = previous?.trace.target === next.trace.target
+        ? Math.min(previous.trace.hops.length, next.trace.hops.length) : 0;
       replayTime = performance.now() - Math.max(0, priorHops - 1) * HOP_MS;
       schedule();
     }

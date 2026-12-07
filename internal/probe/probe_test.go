@@ -2,8 +2,10 @@ package probe
 
 import (
 	"context"
+	"encoding/json"
 	"net"
 	"net/netip"
+	"strings"
 	"testing"
 	"time"
 
@@ -27,6 +29,17 @@ func TestWalkFollowsLoopbackReferral(t *testing.T) {
 	}
 	if report.Events[0].Referrals != 1 || report.Events[1].Prefix != 160 {
 		t.Fatalf("unexpected events: %+v", report.Events)
+	}
+	nearSlice := krpc.RingSlice(target)
+	if report.Events[0].Slice == nil || *report.Events[0].Slice != 0 ||
+		report.Events[1].Slice == nil || *report.Events[1].Slice != nearSlice ||
+		report.Ring.Activity[0] != 1 || report.Ring.Activity[nearSlice] != 2 ||
+		len(report.Ring.Chords) != 1 || report.Ring.Chords[0] != (Chord{From: 0, To: nearSlice}) {
+		t.Fatalf("unexpected ring observations: %+v", report)
+	}
+	wire, err := json.Marshal(report)
+	if err != nil || strings.Contains(string(wire), "127.0.0.1") {
+		t.Fatalf("report should contain only coarse node positions: %v", err)
 	}
 	blocked, err := walk(ctx, []krpc.NodeInfo{{Addr: far}}, target, false, 3)
 	if err != nil || len(blocked.Events) != 0 {

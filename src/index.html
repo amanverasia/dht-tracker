@@ -69,27 +69,42 @@
       </section>
     </section>
 
-    <section id="live" hidden>
-      <div class="view-head">
-        <div>
-          <h2>Live network</h2>
-          <p>Inspect a 160-bit <code>find_node</code> lookup and its referral counts.</p>
-        </div>
-        <button id="probe" type="button" class="primary" hidden>Run live lookup</button>
-      </div>
-      <section class="panel live-panel">
-        <div id="remote-options">
-          <form id="feed-form">
-            <label for="feed">HTTPS feed URL</label>
-            <div class="feed-controls">
-              <input id="feed" type="url" placeholder="https://your-host.example/api/latest" required>
-              <button type="submit">Load feed</button>
-            </div>
-          </form>
-          <p>Use an HTTPS feed or download the collector to query the DHT from your machine.</p>
-        </div>
+    <section id="live" class="instrument" aria-label="Live network" hidden>
+      <section class="panel overview" aria-labelledby="live-heading">
+        <h2 class="label" id="live-heading">Right now</h2>
+        <dl class="readouts">
+          <div><dt>Replies</dt><dd id="live-replies">–</dd></div>
+          <div><dt>Queries sent</dt><dd id="live-queries">–</dd></div>
+          <div><dt>New referrals</dt><dd id="live-referrals">–</dd></div>
+          <div><dt>Best shared prefix</dt><dd id="live-prefix">–</dd></div>
+        </dl>
         <p id="live-status" role="status"></p>
+      </section>
+      <section class="keyspace" aria-labelledby="live-ring-title">
+        <h2 id="live-ring-title" class="sr-only">Live DHT keyspace ring</h2>
+        <canvas id="live-ring" role="application" tabindex="0" aria-labelledby="live-ring-title" aria-describedby="live-ring-caption"></canvas>
+        <div class="ring-tip" id="live-ring-tip" hidden></div>
+        <span class="sr-only" id="live-ring-announcement" role="status"></span>
+        <div class="ring-footer">
+          <p id="live-ring-caption">Wave · observed DHT activity · blue chords · node referrals</p>
+          <div class="legend" aria-label="Keyspace legend">
+            <span><i class="swatch target"></i>Target</span><span><i class="swatch reply"></i>Replied</span><span><i class="swatch failed"></i>Failed query</span>
+          </div>
+        </div>
+      </section>
+      <section class="panel candidates" aria-labelledby="trace-heading">
+        <h2 class="label" id="trace-heading">Latest lookup</h2>
+        <p id="live-target"></p>
         <div id="live-result"></div>
+      </section>
+      <section class="panel rounds" aria-labelledby="feed-heading">
+        <h2 class="label" id="feed-heading">Data source</h2>
+        <button id="probe" type="button" class="primary" hidden>Run live lookup</button>
+        <form id="feed-form">
+          <label for="feed" class="sr-only">HTTPS feed URL</label>
+          <input id="feed" type="url" placeholder="HTTPS feed URL" required>
+          <button type="submit">Connect feed</button>
+        </form>
       </section>
     </section>
   </main>

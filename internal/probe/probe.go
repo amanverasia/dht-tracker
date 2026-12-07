@@ -21,19 +21,33 @@ const replyTimeout = 850 * time.Millisecond
 var routers = []string{"router.bittorrent.com", "router.utorrent.com", "dht.transmissionbt.com"}
 
 type Event struct {
+	Slice     *int   `json:"slice,omitempty"`
 	Status    string `json:"status"`
 	Prefix    int    `json:"sharedPrefixBits"`
 	Referrals int    `json:"newReferrals"`
 	RTT       int64  `json:"rttMs"`
 }
 
+type Chord struct {
+	From int `json:"a"`
+	To   int `json:"b"`
+}
+
+type Ring struct {
+	Samples  int                  `json:"samples"`
+	Activity [krpc.RingSlices]int `json:"activity"`
+	Chords   []Chord              `json:"chords"`
+}
+
 type Report struct {
-	Target      string  `json:"target"`
-	Events      []Event `json:"events"`
-	Replies     int     `json:"replies"`
-	Discovered  int     `json:"discovered"`
-	ClosestBits int     `json:"closestBits"`
-	QueryLimit  int     `json:"queryLimit"`
+	Ring        Ring      `json:"ring"`
+	CollectedAt time.Time `json:"collectedAt"`
+	Target      string    `json:"target"`
+	Events      []Event   `json:"events"`
+	Replies     int       `json:"replies"`
+	Discovered  int       `json:"discovered"`
+	ClosestBits int       `json:"closestBits"`
+	QueryLimit  int       `json:"queryLimit"`
 }
 
 func Run(ctx context.Context) (Report, error) {
@@ -60,7 +74,7 @@ func Run(ctx context.Context) (Report, error) {
 }
 
 func walk(ctx context.Context, seeds []krpc.NodeInfo, target krpc.ID, localTest bool, limit int) (Report, error) {
-	report := Report{Target: target.String(), Events: []Event{}, QueryLimit: limit}
+	report := Report{Target: target.String(), Events: []Event{}, QueryLimit: limit, Ring: Ring{Samples: 1, Chords: []Chord{}}}
 	socket, err := net.ListenUDP("udp4", nil)
 	if err != nil {
 		return report, err
@@ -69,23 +83,27 @@ func walk(ctx context.Context, seeds []krpc.NodeInfo, target krpc.ID, localTest 
 	stop := context.AfterFunc(ctx, func() { _ = socket.Close() })
 	defer stop()
 
-	queue := make([]krpc.NodeInfo, 0, maxCandidates)
+	type candidate struct {
+		krpc.NodeInfo
+		hasID bool
+	}
+	queue := make([]candidate, 0, maxCandidates)
 	known := make(map[netip.AddrPort]bool)
-	add := func(node krpc.NodeInfo) bool {
+	add := func(node krpc.NodeInfo, hasID bool) bool {
 		if known[node.Addr] || len(known) >= maxCandidates || !krpc.Allowed(node.Addr, localTest) {
 			return false
 		}
 		known[node.Addr] = true
-		queue = append(queue, node)
+		queue = append(queue, candidate{NodeInfo: node, hasID: hasID})
 		return true
 	}
 	for _, seed := range seeds {
-		add(seed)
+		add(seed, false)
 	}
 
 	self := krpc.RandomID()
 	for len(queue) > 0 && len(report.Events) < limit && ctx.Err() == nil {
-		slices.SortStableFunc(queue, func(a, b krpc.NodeInfo) int {
+		slices.SortStableFunc(queue, func(a, b candidate) int {
 			if krpc.Closer(target, a.ID, b.ID) {
 				return -1
 			}
@@ -105,28 +123,40 @@ func walk(ctx context.Context, seeds []krpc.NodeInfo, target krpc.ID, localTest 
 				status = "timeout"
 			}
 			if ctx.Err() == nil {
-				report.Events = append(report.Events, Event{Status: status})
+				event := Event{Status: status}
+				if node.hasID {
+					slice := krpc.RingSlice(node.ID)
+					event.Slice = &slice
+					report.Ring.Activity[slice]++
+				}
+				report.Events = append(report.Events, event)
 			}
 			continue
 		}
 		id, _ := reply.SenderID()
 		bits := krpc.CommonPrefixLen(id, target)
+		slice := krpc.RingSlice(id)
+		report.Ring.Activity[slice]++
 		report.ClosestBits = max(bits, report.ClosestBits)
 		report.Replies++
 		compact, _ := krpc.Str(reply.R, "nodes")
 		referrals, _ := krpc.DecodeNodes(compact)
 		added := 0
 		for _, referral := range referrals {
-			if add(referral) {
+			if add(referral, true) {
+				referralSlice := krpc.RingSlice(referral.ID)
+				report.Ring.Activity[referralSlice]++
+				report.Ring.Chords = append(report.Ring.Chords, Chord{From: slice, To: referralSlice})
 				added++
 			}
 		}
 		report.Discovered += added
-		report.Events = append(report.Events, Event{Status: "reply", Prefix: bits, Referrals: added, RTT: time.Since(started).Milliseconds()})
+		report.Events = append(report.Events, Event{Status: "reply", Slice: &slice, Prefix: bits, Referrals: added, RTT: time.Since(started).Milliseconds()})
 	}
 	if len(report.Events) == 0 && ctx.Err() != nil {
 		return report, ctx.Err()
 	}
+	report.CollectedAt = time.Now().UTC()
 	return report, nil
 }
 

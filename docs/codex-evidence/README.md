@@ -81,3 +81,8 @@ The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the probl
 - Deployed the verified Linux Arm64 release on the maintainer’s Oracle VM. The collector and connector run as two separate services. A dedicated Cloudflare Tunnel publishes only the snapshot path.
 - The public HTTPS path returned 200 and the GitHub Pages CORS header. An automated Chromium visit from the deployed Pages origin rendered 10 real replies across 16 queries. The tunnel returned 404 on the hostname root and the original Observatory returned 200 independently.
 - [Open the verified live view](https://amanverasia.github.io/dht-tracker/?feed=https%3A%2F%2Fdht-feed.esdy.cc%2Fapi%2Flatest) · [Public aggregate feed](https://dht-feed.esdy.cc/api/latest)
+
+## Live Observatory ring
+
+- The maintainer pointed out that the original live view only presented query rows. Codex connected real collector observations to the ported Observatory canvas. The server publishes coarse 360-slice counts and referral chords. The browser draws the observation window and replays the latest lookup, with the event details in a side panel. Queries with no known slice remain in the event panel.
+- The Oracle boot entry waits for the project volume. A test stopped the collector and its dedicated tunnel, then ran the registered command in a clean environment. Both project processes restarted and the original Observatory's process IDs stayed the same.

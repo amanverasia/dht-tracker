@@ -1,6 +1,6 @@
 # DHT Tracker
 
-DHT Tracker shows how a node finds its way through BitTorrent’s distributed hash table (DHT). Step through an 8-bit teaching model on the original Observatory ring in the browser, then compare it with a real 160-bit lookup from the bundled Go collector.
+DHT Tracker shows how a node finds its way through BitTorrent’s distributed hash table (DHT). Step through an 8-bit teaching model on the original Observatory ring in the browser, then watch the same Observatory ring render real 160-bit lookups from the bundled Go collector.
 
 - [Open the offline-capable lookup lab](https://amanverasia.github.io/dht-tracker/)
 - [Open the live network with the hosted collector](https://amanverasia.github.io/dht-tracker/?feed=https%3A%2F%2Fdht-feed.esdy.cc%2Fapi%2Flatest)
@@ -11,7 +11,7 @@ DHT Tracker shows how a node finds its way through BitTorrent’s distributed ha
 
 **Offline lab.** Download `dht-tracker.html` and open it in a browser. Pick a healthy lookup, a timed-out node, or an empty result. The app runs locally, including the visualization, playback and typography. **Settings** carries all seven Observatory palettes, a configurable system pair, and editorial or terminal headings.
 
-**Real UDP lookup.** Unpack the collector archive for your platform, keep the executable and `index.html` together, and run the executable. Open `http://127.0.0.1:8090`, choose **Live network**, and select **Run live lookup**. Use `./dht-tracker -once` for a JSON report in the terminal. The collector sends at most 16 read-only `find_node` queries per run. It reports latency, shared prefix length, and referral counts. It discards node addresses and does not persist reports to disk.
+**Real UDP lookup.** Unpack the collector archive for your platform, keep the executable and `index.html` together, and run the executable. Open `http://127.0.0.1:8090`, choose **Live network**, and select **Run live lookup**. Use `./dht-tracker -once` for a JSON report in the terminal. The collector sends at most 16 read-only `find_node` queries per run. The live ring shows observed activity in 360 keyspace slices, referral chords, and numbered query hops. The side panels show latency, shared prefix length, and referral counts. It discards node addresses and does not persist reports to disk.
 
 The lab models `get_peers` with synthetic contacts. The live probe uses `find_node` on a random target to show real routing behavior. See [BEP 5](https://www.bittorrent.org/beps/bep_0005.html) for the protocol.
 
@@ -39,7 +39,7 @@ The GitHub Pages deployment serves static HTML. A separately hosted collector ca
    ./dht-tracker -feed-origin https://amanverasia.github.io -interval 2m
    ```
 
-   Keep the collector running with a process supervisor. It binds to localhost and exposes the latest completed report at `/api/latest`. An outbound-only probe works behind NAT if outbound UDP and its replies are permitted. The collector needs no inbound UDP rule.
+   Keep the collector running with a process supervisor. It binds to localhost and exposes the latest completed report at `/api/latest`. The report includes the latest lookup trace and an activity total over the last 12 successful collections. The live browser view checks for new reports every 12 seconds while open. An outbound-only probe works behind NAT if outbound UDP and its replies are permitted. The collector needs no inbound UDP rule.
 
 2. Serve `GET /api/latest` through an HTTPS reverse proxy. For example, point a DNS name at the VM and use this Caddy configuration, replacing the hostname:
 

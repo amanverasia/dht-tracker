@@ -19,6 +19,34 @@ const labRingFrame = (() => {
     return 2 + Math.round(uniform * uniform * 11 + hotspot);
   });
 
+  function scaleActivity(activity) {
+    const peak = Math.log1p(Math.max(...activity));
+    return Float32Array.from(activity, count => peak ? Math.round(255 * Math.log1p(count) / peak) : 0);
+  }
+
+  function fromReport(report) {
+    const isSlice = value => Number.isInteger(value) && value >= 0 && value < SLICES;
+    const ring = report.ring;
+    if (!ring || !Array.isArray(ring.activity) || ring.activity.length !== SLICES ||
+        !ring.activity.every(count => Number.isSafeInteger(count) && count >= 0) ||
+        !Array.isArray(ring.chords) || ring.chords.length > 128 ||
+        !ring.chords.every(chord => chord && isSlice(chord.a) && isSlice(chord.b))) {
+      throw new Error('This collector did not provide live ring data. Update it to the latest release.');
+    }
+    return {
+      slices: scaleActivity(ring.activity),
+      trace: {
+        target: Math.floor(parseInt(report.target.slice(0, 4), 16) * SLICES / 65536),
+        hops: report.events.filter(event => isSlice(event.slice)).map(event => ({
+          slice: event.slice,
+          ok: event.status === 'reply',
+        })),
+      },
+      chords: ring.chords,
+      ticks: ring.chords.map(({ b }) => ({ s: b })),
+    };
+  }
+
   function fromRounds(rounds, target) {
     const activity = background.slice();
     const hops = [];
@@ -38,13 +66,12 @@ const labRingFrame = (() => {
       }
       // The Observatory's aggregator scales its frame with log1p against
       // the busiest slice. The lab has no wall-clock collection interval.
-      const scale = 255 / Math.log1p(Math.max(...activity));
-      const slices = activity.map(count => Math.round(scale * Math.log1p(count)));
+      const slices = scaleActivity(activity);
       return { slices, trace: { target: sliceOf(target), hops: hops.slice() }, chords: chords.slice(), ticks: ticks.slice() };
     });
   }
 
-  return { fromRounds, sliceOf };
+  return { fromReport, fromRounds, sliceOf };
 })();
 
 if (typeof module !== 'undefined') module.exports = labRingFrame;

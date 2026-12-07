@@ -3,7 +3,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { angleToSlice, heightAt, ringBottomReserve, ringGeometry, RING_AMP, SLICES, sliceAngle } = require('../src/ring-math.js');
-const { fromRounds, sliceOf } = require('../src/ring-frame.js');
+const { fromReport, fromRounds, sliceOf } = require('../src/ring-frame.js');
 const { simulate } = require('../src/engine.js');
 const scenarios = require('../src/scenarios.js');
 
@@ -40,4 +40,21 @@ test('simulator builds bounded Observatory frames with ordered query outcomes', 
     assert.equal(Math.max(...frame.slices), 255);
     assert.ok(frame.slices.every(value => value >= 0 && value <= 255));
   }
+});
+
+test('live frames use only reported slice observations and omit queries with unknown locations', () => {
+  const activity = Array(360).fill(0);
+  activity[0] = 4;
+  activity[180] = 2;
+  const report = {
+    target: '8000' + '0'.repeat(36),
+    events: [{ status: 'reply', slice: 0 }, { status: 'timeout' }, { status: 'timeout', slice: 180 }],
+    ring: { activity, chords: [{ a: 0, b: 180 }] },
+  };
+  const live = fromReport(report);
+  assert.deepEqual(live.trace, { target: 180, hops: [{ slice: 0, ok: true }, { slice: 180, ok: false }] });
+  assert.equal(live.slices[0], 255);
+  assert.equal(live.slices[42], 0);
+  assert.deepEqual(live.chords, [{ a: 0, b: 180 }]);
+  assert.throws(() => fromReport({ ...report, ring: undefined }), /did not provide live ring data/);
 });

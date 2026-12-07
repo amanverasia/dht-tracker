@@ -6,6 +6,11 @@
   const statuses = { queued: 'Queued', referrals: 'Replied', peers: 'Peers', timeout: 'Timed out', reply: 'Replied', query_error: 'Query error' };
   const select = byId('scenario');
   const ring = observatoryRing.mount(byId('ring'), byId('ring-tip'), byId('ring-announcement'));
+  const liveRing = observatoryRing.mount(byId('live-ring'), byId('live-ring-tip'), byId('live-ring-announcement'));
+  let liveFeed;
+  let refreshTimer;
+  let requesting = false;
+  let lastTarget;
   let scenario;
   let history;
   let ringFrames;
@@ -151,8 +156,10 @@
     byId('source-state').textContent = liveView ? 'live feed' : 'simulation';
     byId('source-state').dataset.live = liveView;
     byId('footer-context').textContent = liveView ? 'Mainline DHT probe' : '8-bit lookup · simulated crawl';
+    clearTimeout(refreshTimer);
+    if (liveView && liveFeed) loadReport(liveFeed);
     if (!liveView && history) render();
-    ring.refresh();
+    refreshRings();
   }
 
   for (const button of document.querySelectorAll('[data-mode]')) {
@@ -166,43 +173,65 @@
   const form = byId('feed-form');
   const field = byId('feed');
   probe.hidden = !local;
-  byId('remote-options').hidden = local;
-  if (!local) liveStatus.textContent = 'Enter a feed URL to load the latest real lookup.';
+  form.hidden = local;
+  liveStatus.textContent = local ? 'Run a lookup to start.' : 'Connect an HTTPS collector feed.';
+
+  function refreshRings() {
+    ring.refresh();
+    liveRing.refresh();
+  }
 
   function showReport(report) {
-    if (typeof report.target !== 'string' || !/^[0-9a-f]{40}$/i.test(report.target) ||
+    if (!report || typeof report.target !== 'string' || !/^[0-9a-f]{40}$/i.test(report.target) ||
         !Array.isArray(report.events) || report.events.length > 16) {
       throw new Error('The endpoint did not return a DHT Tracker report.');
     }
-    const replyLabel = report.replies === 1 ? ' real reply' : ' real replies';
-    const heading = tag('h2', report.replies ? report.replies + replyLabel : 'No replies received');
-    const summary = tag('p', report.events.length + ' queries · ' + report.discovered + ' new referrals · best shared prefix ' + report.closestBits + ' bits');
-    const target = tag('p', 'Target ' + report.target);
-    target.style.overflowWrap = 'anywhere';
+    const changed = report.target !== lastTarget;
+    if (!changed) {
+      if (report.collectedAt) liveStatus.textContent = 'Updated ' + new Date(report.collectedAt).toLocaleTimeString();
+      return;
+    }
+    const frame = labRingFrame.fromReport(report);
+    lastTarget = report.target;
+    liveRing.setFrame(frame);
+    byId('live-ring-caption').textContent = 'Wave · DHT activity across ' + report.ring.samples + (report.ring.samples === 1 ? ' lookup' : ' lookups') + ' · chords · latest referrals';
+    byId('live-replies').textContent = report.replies;
+    byId('live-queries').textContent = report.events.length;
+    byId('live-referrals').textContent = report.discovered;
+    byId('live-prefix').textContent = report.closestBits + ' bits';
+    byId('live-target').textContent = 'Target ' + report.target;
     const timeline = tag('div');
     timeline.className = 'live-table';
-    timeline.append(table(['Query', 'Prefix bits', 'New referrals', 'RTT', 'Status'], report.events.map((event, index) => [
-      index + 1, event.status === 'reply' ? event.sharedPrefixBits : '—',
-      event.status === 'reply' ? event.newReferrals : '—',
-      event.status === 'reply' ? event.rttMs + ' ms' : '—', statuses[event.status] ?? 'Unknown',
+    timeline.append(table(['#', 'Slice', 'RTT', 'Status'], report.events.map((event, index) => [
+      index + 1, event.slice ?? '—', event.status === 'reply' ? event.rttMs + ' ms' : '—',
+      statuses[event.status] ?? 'Unknown',
     ])));
-    liveResult.replaceChildren(heading, summary, target, timeline);
+    liveResult.replaceChildren(timeline);
+    const time = new Date(report.collectedAt);
+    liveStatus.textContent = Number.isFinite(time.valueOf()) ? 'Updated ' + time.toLocaleTimeString() : 'Real DHT data';
   }
 
-  async function loadReport(url, options, button) {
+  async function loadReport(url, options) {
+    if (requesting) return;
+    requesting = true;
+    const button = options ? probe : form.querySelector('button');
     button.disabled = true;
-    liveStatus.textContent = options.method ? 'Querying public DHT nodes…' : 'Loading the latest lookup…';
+    if (!lastTarget) liveStatus.textContent = options ? 'Querying public DHT nodes…' : 'Loading the latest lookup…';
     try {
-      const response = await fetch(url, { ...options, credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(22000) });
-      if (!response.ok) throw new Error('The collector returned HTTP ' + response.status + '.');
+      const response = await fetch(url, { ...options, credentials: 'omit', cache: 'no-store',
+        signal: AbortSignal.timeout(22000),
+      });
+      if (!response.ok) throw new Error('Feed returned HTTP ' + response.status + '.');
       showReport(await response.json());
-      liveStatus.textContent = 'Real DHT data';
     } catch (error) {
-      liveResult.replaceChildren();
-      liveStatus.textContent = (error instanceof TypeError ? 'The feed is unavailable. Check its HTTPS URL and allowed browser origin.' : error.message) +
-        ' The lookup lab remains available.';
+      liveStatus.textContent = error instanceof TypeError ? 'Feed unavailable.' : error.message;
     } finally {
+      requesting = false;
       button.disabled = false;
+      if (liveFeed && !byId('live').hidden) {
+        clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(() => loadReport(liveFeed), 12000);
+      }
     }
   }
 
@@ -213,12 +242,14 @@
       liveStatus.textContent = 'Enter an HTTPS feed URL without credentials.';
       return;
     }
-    loadReport(url, {}, form.querySelector('button'));
+    clearTimeout(refreshTimer);
+    liveFeed = url;
+    loadReport(liveFeed);
   });
 
   probe.addEventListener('click', () => loadReport('/api/probe', {
     method: 'POST', headers: { 'X-DHT-Tracker': 'probe' },
-  }, probe));
+  }));
 
   const configuredFeed = new URLSearchParams(location.search).get('feed');
   if (!local && configuredFeed) {
@@ -226,6 +257,6 @@
     mode('live');
     form.requestSubmit();
   }
-  appearance.mount(ring.refresh);
+  appearance.mount(refreshRings);
   updateScenario();
 })();

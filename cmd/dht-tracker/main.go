@@ -16,6 +16,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/amanverasia/dht-tracker/internal/krpc"
 	"github.com/amanverasia/dht-tracker/internal/probe"
 )
 
@@ -76,11 +77,24 @@ func collect(ctx context.Context) (probe.Report, error) {
 func refresh(ctx context.Context, latest *atomic.Pointer[probe.Report], interval time.Duration) {
 	ticker := time.NewTicker(interval)
 	defer ticker.Stop()
+	const ringSamples = 12
+	activity := make([][krpc.RingSlices]int, 0, ringSamples)
 	for {
 		report, err := collect(ctx)
 		if err != nil {
 			log.Print("Feed lookup failed: ", err)
 		} else {
+			if len(activity) == ringSamples {
+				copy(activity, activity[1:])
+				activity = activity[:ringSamples-1]
+			}
+			activity = append(activity, report.Ring.Activity)
+			for _, sample := range activity[:len(activity)-1] {
+				for slice, count := range sample {
+					report.Ring.Activity[slice] += count
+				}
+			}
+			report.Ring.Samples = len(activity)
 			latest.Store(&report)
 		}
 		select {
