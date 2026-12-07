@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow a BitTorrent DHT lookup from its first contact to its final result.">
+  <title>DHT Tracker</title>
+  <!-- STYLES -->
+</head>
+<body data-local="false">
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="./" aria-label="DHT Tracker home"><span class="brand-mark" aria-hidden="true">◎</span> DHT Tracker</a>
+      <nav aria-label="Workspace">
+        <button type="button" data-mode="lab" aria-pressed="true">Lookup lab</button>
+        <button type="button" data-mode="live" aria-pressed="false">Live network</button>
+      </nav>
+      <a class="protocol" href="https://www.bittorrent.org/beps/bep_0005.html">BEP 5 ↗</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="lab">
+      <div class="intro">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> SIMULATED NETWORK</p>
+          <h1>Inside a DHT lookup</h1>
+          <p>See how BitTorrent finds peers, one query at a time.</p>
+        </div>
+        <div class="scenario">
+          <label for="scenario">Scenario</label>
+          <select id="scenario"></select>
+        </div>
+      </div>
+      <p id="scenario-description" class="scenario-description"></p>
+
+      <div class="dashboard">
+        <section class="panel keyspace" aria-labelledby="keyspace-title">
+          <div class="panel-head">
+            <div><h2 id="keyspace-title">Keyspace</h2><p>8-bit teaching model</p></div>
+            <strong id="round" class="round"></strong>
+          </div>
+          <canvas id="ring" role="img" aria-labelledby="keyspace-title" aria-describedby="ring-caption"></canvas>
+          <p id="ring-caption" class="sr-only">The candidate list contains the same nodes and distances as the ring.</p>
+          <div class="legend" aria-label="Keyspace legend">
+            <span><i class="swatch target"></i>Target</span><span><i class="swatch queued"></i>Queued</span><span><i class="swatch reply"></i>Replied</span><span><i class="swatch timeout"></i>Timed out</span>
+          </div>
+          <div class="controls">
+            <button id="reset" type="button">Reset</button>
+            <div class="steps">
+              <button type="button" id="back" aria-label="Previous round">Back</button>
+              <button type="button" id="play" class="primary">Play</button>
+              <button type="button" id="next" aria-label="Next round">Step</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side">
+          <section class="panel candidates" aria-labelledby="candidate-title">
+            <div class="panel-head"><div><h2 id="candidate-title">Known nodes</h2><p>Sorted by XOR distance to <strong id="target"></strong></p></div></div>
+            <div id="nodes"></div>
+          </section>
+          <section class="panel events" aria-labelledby="event-title">
+            <div class="panel-head"><div><h2 id="event-title">Round log</h2><p id="query-count"></p></div><span id="peer-count" class="counter"></span></div>
+            <div id="events" aria-live="polite"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="live" hidden>
+      <div class="intro">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> BITTORRENT MAINLINE</p>
+          <h1>Live network</h1>
+          <p>Inspect a real 160-bit <code>find_node</code> lookup and its referral counts.</p>
+        </div>
+        <button id="probe" type="button" class="primary" hidden>Run live lookup</button>
+      </div>
+      <section class="panel live-panel">
+        <div id="remote-options">
+          <form id="feed-form">
+            <label for="feed">HTTPS feed URL</label>
+            <div class="feed-controls">
+              <input id="feed" type="url" placeholder="https://your-host.example/api/latest" required>
+              <button type="submit">Load feed</button>
+            </div>
+          </form>
+          <p>Use an EC2 feed or download the collector to run a live lookup on your machine.</p>
+        </div>
+        <p id="live-status" role="status"></p>
+        <div id="live-result"></div>
+      </section>
+    </section>
+    <footer>
+      <span>DHT Tracker</span>
+      <a href="https://github.com/amanverasia/dht-tracker">Source</a>
+      <a href="https://github.com/amanverasia/dht-tracker/releases/latest">Download</a>
+    </footer>
+  </main>
+  <!-- SCRIPTS -->
+</body>
+</html>

@@ -2,11 +2,53 @@
 
 DHT Tracker is Aman Verasia’s solo entry for the GeeksforGeeks × OpenAI 1-Month Build Challenge. Workshop date: November 21, 2026. This log started December 7, 2026.
 
-The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the problem. Its live service predates this entry. The lookup engine, synthetic scenarios, interface, tests, and shipping workflow are being written in this public repository for the challenge. The live tab uses the Observatory’s existing public embed.
+The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the problem. Its live service predates this entry. The new lookup engine, synthetic scenarios, interface, collector and shipping workflow were built in this repository. The standalone collector adapts two protocol packages from the original.
 
 ## Understand
 
 - **Task.** Inspect the existing Observatory and determine what could run independently of its Oracle crawler. Identify an interaction that explains a lookup rather than duplicating the production dashboard.
 - **Codex.** GPT‑6.2‑Sol, high reasoning effort, in T3 Code. Read the private local checkout for architectural context, checked the existing public endpoint, and extracted deliverables and rubric from the organizer’s screenshots.
-- **Decision.** The new lab must work with the production origin offline. The optional Live Observatory tab may use the existing host after the visitor opens it.
+- **Decision.** The new lab must work with the production origin offline. The live view must use a fresh collector built from this repository, locally or on another host.
 - **Result.** A public repo with commit history and `AGENTS.md`, this evidence pack, and an independently runnable build. The rubric describes eight stages, beginning with Understand and ending with Automate. The middle headings below will record the activities performed. The organizer’s exact stage names have yet to be verified.
+
+## Plan
+
+- Defined three repeatable lab scenarios and two delivery paths: a portable HTML file for judges and an optional Go runtime for real UDP.
+- Chose a snapshot API for Pages and EC2. It uses an explicit HTTPS endpoint and CORS for the Pages origin. The collector can also run locally behind NAT.
+- Revised the original idea after the maintainer clarified that this release must run independently of the Observatory. The existing site supplied architectural context and source code. No service call to it is required.
+
+## Design
+
+- The lab shows the keyspace, XOR-ordered candidates, and the story for each round together. Selected scenarios isolate successful peer discovery, timeouts, and an exhausted shortlist.
+- The lab illustrates `get_peers` with 8-bit IDs. The real probe uses `find_node` and full 160-bit IDs. It intentionally exposes aggregates so the judge can see progress without remote addresses.
+- Codex inspected the organizers’ rubric and used the BitTorrent protocol specification to check the XOR and UDP assumptions.
+
+## Build
+
+- Wrote the deterministic JavaScript engine and single-file browser application, plus the new Go probe, HTTP routes, and EC2 feed mode.
+- Adapted the bencode and KRPC packages and their tests from Estudely DHT Observatory at revision `b2a74dc`. Rewrote the import path and added read-only flag encoding. No production configuration, data or frontend code was imported.
+
+## Test
+
+- Node tests cover ordering, overlapping peer replies, timeouts, an empty result, duplicate referrals and repeatability.
+- The Go integration test uses UDP sockets on loopback to verify referrals, transaction matching, read-only requests and the public-address filter.
+
+## Review and improve
+
+- Traced a healthy run that showed an unintended timeout. Added the missing reply in the scenario and verified the timeout remains isolated to its dedicated scenario.
+- Bounded the network and candidate budget, filtered non-public candidates, and kept the local on-demand endpoint out of feed mode.
+
+## Ship
+
+- The browser build creates one portable HTML file. The Go binary and the same file can be packaged together for local use.
+
+## Automate
+
+- GitHub Actions checks the Go and JavaScript code, builds the static application, and deploys main to Pages.
+- The evidence log records the model and effort actually used. The public record so far reflects one GPT‑6.2‑Sol session at high reasoning effort. The task involved source reuse, network semantics, and an offline/online boundary that needed coordinated reasoning. The unit tests, packet tests, build and deployment provide independent checks.
+
+### Verification run · December 7, 2026
+
+- `npm test`, `go test ./...`, `go vet ./...`, and `npm run build` passed locally. The HTTP tests cover the exact feed origin and local-only triggering.
+- Headless Chromium exercised step, reset, autoplay, scenario switching, a 390 px layout, and the standalone file with networking disabled. The lab made zero HTTP requests. An intercepted HTTPS response exercised the Pages feed UI.
+- A real run of `go run ./cmd/dht-tracker -once` reached Mainline DHT: 16 queries, 8 replies and 53 new referrals, with a best shared prefix of 19 bits. Results vary with the network and the random target.

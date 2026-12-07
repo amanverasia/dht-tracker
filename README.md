@@ -1,5 +1,57 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
-
 # DHT Tracker
 
-Created in [T3 Code](https://t3.codes).
+DHT Tracker shows how a node finds its way through BitTorrent’s distributed hash table (DHT). Step through an 8-bit teaching model in the browser, then compare it with a real 160-bit lookup from the bundled Go collector.
+
+- [Open the lookup lab](https://amanverasia.github.io/dht-tracker/)
+- [Download the offline HTML or the Go collector](https://github.com/amanverasia/dht-tracker/releases/latest)
+- [Read the Codex Evidence Pack](docs/codex-evidence/README.md)
+
+## Run it
+
+**Offline lab.** Download `dht-tracker.html` and open it in a browser. Pick a healthy lookup, a timed-out node, or an empty result. The app runs locally, including the visualization and playback.
+
+**Real UDP lookup.** Unpack the collector archive for your platform, keep the executable and `index.html` together, and run the executable. Open `http://127.0.0.1:8090`, choose **Live network**, and select **Run live lookup**. Use `./dht-tracker -once` for a JSON report in the terminal. The collector sends at most 16 read-only `find_node` queries per run. It reports latency, shared prefix length, and referral counts. It discards node addresses and does not persist reports to disk.
+
+The lab models `get_peers` with synthetic contacts. The live probe uses `find_node` on a random target to show real routing behavior. See [BEP 5](https://www.bittorrent.org/beps/bep_0005.html) for the protocol.
+
+## Build from source
+
+Node 20+ and Go 1.23+ suffice. Both parts use their standard libraries.
+
+```sh
+npm test
+go test ./...
+go vet ./...
+npm run build
+go build -o dist/dht-tracker ./cmd/dht-tracker
+```
+
+The browser build is `dist/index.html`. Start `./dist/dht-tracker` for live lookups.
+
+## Point GitHub Pages at EC2
+
+The GitHub Pages deployment serves static HTML. A separately hosted collector can run periodically on an EC2 instance or another machine with outbound IPv4 UDP and DNS.
+
+1. Copy the Linux archive matching the instance architecture, then extract it and start the binary:
+
+   ```sh
+   ./dht-tracker -feed-origin https://amanverasia.github.io -interval 2m
+   ```
+
+   Keep the collector running with a process supervisor. It binds to localhost and exposes the latest completed report at `/api/latest`. An outbound-only probe works behind NAT if outbound UDP and its replies are permitted. The collector needs no inbound UDP rule.
+
+2. Serve `GET /api/latest` through an HTTPS reverse proxy. For example, point a DNS name at the VM and use this Caddy configuration, replacing the hostname:
+
+   ```caddyfile
+   dht-feed.example.com {
+       @feed path /api/latest
+       reverse_proxy @feed 127.0.0.1:8090
+       respond 404
+   }
+   ```
+
+   Allow inbound TCP 443 and the certificate validation traffic required by your TLS setup. Use the Pages **origin** in `-feed-origin`, including the scheme and leaving off the project path. The endpoint serves an aggregate report and returns 503 until the first report is ready.
+
+3. In the deployed lab, open **Live network** and enter the HTTPS endpoint. A judge link can include it directly, for example `?feed=https%3A%2F%2Fdht-feed.example.com%2Fapi%2Flatest` after the Pages URL.
+
+The Estudely DHT Observatory preceded this project. DHT Tracker reuses its bencode and KRPC packages in this repository and runs independently. See the evidence pack for provenance.
