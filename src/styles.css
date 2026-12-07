@@ -52,6 +52,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 .readouts dd { margin: 1px 0 0; font-size: 21px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .readouts #target { color: var(--rust); }
 .keyspace { grid-area: keyspace; align-self: stretch; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.ring-tip { position: fixed; z-index: 10; pointer-events: none; background: var(--paper); border: 1px solid var(--hair); padding: 4px 8px; font-size: 11px; }
 canvas { display: block; width: 100%; height: clamp(410px, calc(100dvh - 175px), 850px); }
 .ring-footer { display: grid; justify-items: center; gap: 10px; padding-bottom: 8px; }
 .controls { flex-wrap: wrap; justify-content: center; }
@@ -60,8 +61,9 @@ canvas { display: block; width: 100%; height: clamp(410px, calc(100dvh - 175px),
 .legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .swatch { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .target, .timeout, .status-timeout, .status-query_error { color: var(--rust); }
-.swatch.target { width: 7px; height: 7px; background: transparent; border: 1px solid currentColor; }
-.queued, .status-queued { color: var(--muted); }
+.swatch.target, .swatch.failed { width: 7px; height: 7px; background: transparent; border: 1px solid currentColor; }
+.swatch.failed { color: var(--blue); }
+.status-queued { color: var(--muted); }
 .reply, .status-peers, .status-referrals, .status-reply { color: var(--blue); }
 .candidates { grid-area: candidates; }
 .candidates p { font-size: 11px; color: var(--muted); margin-bottom: 8px; }

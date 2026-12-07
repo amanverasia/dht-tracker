@@ -1,6 +1,6 @@
 # DHT Tracker
 
-DHT Tracker shows how a node finds its way through BitTorrent’s distributed hash table (DHT). Step through an 8-bit teaching model in the browser, then compare it with a real 160-bit lookup from the bundled Go collector.
+DHT Tracker shows how a node finds its way through BitTorrent’s distributed hash table (DHT). Step through an 8-bit teaching model on the original Observatory ring in the browser, then compare it with a real 160-bit lookup from the bundled Go collector.
 
 - [Open the lookup lab](https://amanverasia.github.io/dht-tracker/)
 - [Download the offline HTML or the Go collector](https://github.com/amanverasia/dht-tracker/releases/latest)
@@ -54,4 +54,4 @@ The GitHub Pages deployment serves static HTML. A separately hosted collector ca
 
 3. In the deployed lab, open **Live network** and enter the HTTPS endpoint. A judge link can include it directly, for example `?feed=https%3A%2F%2Fdht-feed.example.com%2Fapi%2Flatest` after the Pages URL.
 
-The Estudely DHT Observatory preceded this project. DHT Tracker reuses its bencode and KRPC packages and its appearance system in this repository. The bundled Source Serif 4 and IBM Plex Mono fonts are distributed under the SIL Open Font License. See the evidence pack for provenance.
+The Estudely DHT Observatory preceded this project. DHT Tracker reuses its bencode and KRPC packages, appearance system, and Canvas ring paths in this repository. The 360-slice wave is fed by synthetic crawl activity, and the numbered replay follows the scenario’s actual simulated queries. The bundled Source Serif 4 and IBM Plex Mono fonts are distributed under the SIL Open Font License. See the evidence pack for provenance.

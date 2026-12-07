@@ -64,3 +64,9 @@ The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the probl
 - Reused the Observatory’s palette tokens. Bundled Source Serif 4 and IBM Plex Mono under their included OFL licenses. Rebuilt the lookup screen around an ink ring, curved referral chords, and compact panels. The ring and panels read both the chosen palette and the current simulated round.
 - Chromium verified the background token for each of the seven palettes, the configured system-mode pair, saved preferences, both heading treatments, loaded font faces, and no HTTP requests in the offline lab. It also checked a 390 px viewport, round navigation, the timeout scenario, and an intercepted HTTPS feed response.
 - This appearance pass used GPT‑6.2‑Sol at high reasoning effort. The browser inspection, palette checks and screenshots were used to verify the result against the source rather than infer the visual style from repository documentation.
+
+## Original ring port · December 7, 2026
+
+- The maintainer asked to reuse the private repository’s ring implementation directly. Codex replaced the initial custom drawing routine with the Observatory’s 360-slice geometry, interpolated and animated wave, curved chords, tick marks, and numbered lookup replay. The source was taken from `web/src/lenses/ring.ts` and `ring-math.ts` at `b2a74dc` and adapted to the standalone layout.
+- The adapter maps simulated query IDs onto the original renderer’s slices, reports successful and timed-out hops in order, and supplies a seeded background crawl so the self-contained lab can exercise the wave without an API.
+- Node tests verify angle wrap, interpolation, viewport bounds and deterministic replay input. Offline Chromium exercised stage changes, palette redraw, stable reduced motion, keyboard slice inspection, mobile width, and view switching with no HTTP requests. This work used GPT‑6.2‑Sol at high reasoning effort.

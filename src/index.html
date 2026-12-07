@@ -35,8 +35,10 @@
 
       <section class="keyspace" aria-labelledby="keyspace-title">
         <h2 id="keyspace-title" class="sr-only">8-bit DHT keyspace</h2>
-        <canvas id="ring" role="img" aria-labelledby="keyspace-title" aria-describedby="ring-caption"></canvas>
-        <p id="ring-caption" class="sr-only">The known-nodes list shows the IDs and XOR distances drawn on the ring.</p>
+        <canvas id="ring" role="application" tabindex="0" aria-labelledby="keyspace-title" aria-describedby="ring-caption"></canvas>
+        <p id="ring-caption" class="sr-only">Arrow keys inspect the 360 slices. The wave shows simulated crawl activity, and numbered markers show lookup hops.</p>
+        <div class="ring-tip" id="ring-tip" hidden></div>
+        <span class="sr-only" id="ring-announcement" role="status"></span>
         <div class="ring-footer">
           <div class="controls" aria-label="Round controls">
             <button id="reset" type="button">Reset</button>
@@ -45,7 +47,7 @@
             <button type="button" id="next" aria-label="Next round">Step ›</button>
           </div>
           <div class="legend" aria-label="Keyspace legend">
-            <span><i class="swatch target"></i>Target</span><span><i class="swatch queued"></i>Queued</span><span><i class="swatch reply"></i>Replied</span><span><i class="swatch timeout"></i>Timed out</span>
+            <span><i class="swatch target"></i>Target</span><span><i class="swatch reply"></i>Replied</span><span><i class="swatch failed"></i>Timed out</span>
           </div>
         </div>
       </section>
@@ -93,7 +95,7 @@
   </main>
 
   <footer>
-    <span id="footer-context">8-bit lookup simulation</span> · <a href="https://www.bittorrent.org/beps/bep_0005.html">BEP 5</a> · <a href="https://github.com/amanverasia/dht-tracker">GitHub</a> · <a href="https://github.com/amanverasia/dht-tracker/releases/latest">Download</a>
+    <span id="footer-context">8-bit lookup · simulated crawl</span> · <a href="https://www.bittorrent.org/beps/bep_0005.html">BEP 5</a> · <a href="https://github.com/amanverasia/dht-tracker">GitHub</a> · <a href="https://github.com/amanverasia/dht-tracker/releases/latest">Download</a>
   </footer>
 
   <dialog id="appearance" aria-labelledby="settings-title">

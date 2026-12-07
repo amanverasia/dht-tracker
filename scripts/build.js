@@ -18,7 +18,7 @@ const fonts = faces.map(([name, weight, file]) => {
 const license = ['IBM-Plex-Mono-OFL.txt', 'Source-Serif-4-OFL.txt'].map(file =>
   fs.readFileSync(path.join(fontDir, file), 'utf8')).join('\n');
 const styles = [...fonts, read('themes.css'), read('styles.css')].join('\n');
-const sources = ['engine.js', 'scenarios.js', 'appearance.js', 'app.js'].map(read).join('\n');
+const sources = ['engine.js', 'scenarios.js', 'ring-math.js', 'ring-frame.js', 'observatory-ring.js', 'appearance.js', 'app.js'].map(read).join('\n');
 const html = read('index.html')
   .replace('<!-- STYLES -->', () => '<!--\n' + license + '\n-->\n<style>\n' + styles + '\n</style>')
   .replace('<!-- SCRIPTS -->', () => '<script>\n' + sources.replace(/<\/script/gi, '<\\/script') + '\n</script>');
