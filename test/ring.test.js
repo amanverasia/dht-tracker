@@ -47,7 +47,7 @@ test('simulator builds bounded Observatory frames with ordered query outcomes', 
   }
 });
 
-test('live frames use only reported slice observations and omit queries with unknown locations', () => {
+test('live frames omit queries with unknown locations and keep the original query numbers', () => {
   const activity = Array(360).fill(0);
   activity[0] = 4;
   activity[180] = 2;
@@ -57,7 +57,10 @@ test('live frames use only reported slice observations and omit queries with unk
     ring: { activity, chords: [{ a: 0, b: 180 }] },
   };
   const live = fromReport(report);
-  assert.deepEqual(live.trace, { target: 180, hops: [{ slice: 0, ok: true }, { slice: 180, ok: false }] });
+  assert.deepEqual(live.trace, { target: 180, hops: [
+    { slice: 0, ok: true, queryNumber: 1 },
+    { slice: 180, ok: false, queryNumber: 3 },
+  ] });
   assert.equal(live.slices[0], 255);
   assert.equal(live.slices[42], 0);
   assert.deepEqual(live.chords, [{ a: 0, b: 180 }]);

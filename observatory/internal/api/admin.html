@@ -177,7 +177,7 @@ ol.files small{color:var(--muted);white-space:nowrap;font-size:11px}
 </div>
 {{end}}{{else if .Traffic}}{{with .Traffic}}
 <div class="head"><h2>Traffic</h2><span class="label">updated {{.Updated}}</span></div>
-<p class="intro">Aggregate counts only: no addresses, paths or queries are kept for this page, and figures lag by up to a minute. Unique visitors are browser page loads per UTC day, counted with a seed that changes daily and on restart (so a restart can count someone twice). The raw access log stays on the server in <code>data/access/</code> for 7 days and is never shown here.</p>
+<p class="intro">This page shows aggregate traffic counts that lag by up to a minute. The daily unique visitor count estimates distinct visitors from browser page loads. Its seed changes at UTC midnight and on restart, so a restart can count someone twice.</p>
 <div class="kpis" role="list">
 <div class="kpi" role="listitem"><span class="label">live viewers</span><b>{{.ViewersNow}}</b></div>
 <div class="kpi" role="listitem"><span class="label">peak 1h · 24h</span><b>{{.PeakViewers1h}} · {{.PeakViewers24h}}</b></div>

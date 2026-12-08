@@ -2,7 +2,7 @@
 
 DHT Tracker is Aman Verasia’s solo entry for the GeeksforGeeks × OpenAI 1-Month Build Challenge. Workshop date: November 21, 2026. This log started December 7, 2026.
 
-The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the problem. Its live service predates this entry. The new lookup engine, synthetic scenarios, interface, collector and shipping workflow were built in this repository. The standalone collector adapts two protocol packages from the original.
+The challenge work includes the new Lookup Lab and its deterministic scenarios, a bounded standalone Go probe, and the workflow that builds and ships both. The full Observatory is a Codex-assisted port of the maintainer’s existing frontend and collector from revision `b2a74dc`, with a separate deployment and an integrated Lab. The Lab reuses the original appearance and ring renderer, and the probe adapts the original bencode and KRPC codecs. [Original Estudely DHT Observatory](https://dht.esdy.cc/) · [Challenge demo](https://dht-tracker.esdy.cc/#ring)
 
 ## Understand
 
@@ -26,7 +26,7 @@ The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the probl
 ## Build
 
 - Wrote the deterministic JavaScript engine and single-file browser application, plus the new Go probe, HTTP routes, and EC2 feed mode.
-- Adapted the bencode and KRPC packages and their tests from Estudely DHT Observatory at revision `b2a74dc`. Rewrote the import path and added read-only flag encoding. No production configuration, data or frontend code was imported.
+- Adapted the bencode and KRPC packages and their tests from Estudely DHT Observatory at revision `b2a74dc`. Rewrote the import path and added read-only flag encoding. The appearance, ring renderer, and full Observatory ports are documented in the later entries.
 
 ## Test
 
@@ -45,7 +45,7 @@ The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the probl
 ## Automate
 
 - GitHub Actions checks the Go and JavaScript code, builds the static application, and deploys main to Pages.
-- The evidence log records the model and effort actually used. The public record so far reflects one GPT‑6.2‑Sol session at high reasoning effort. The task involved source reuse, network semantics, and an offline/online boundary that needed coordinated reasoning. The unit tests, packet tests, build and deployment provide independent checks.
+- The initial standalone build used GPT‑6.2‑Sol at high reasoning effort to work through source reuse, network semantics, and the boundary between the offline Lab and live probe. The unit tests, packet tests, build and deployment provide independent checks.
 
 ### Verification run · December 7, 2026
 
@@ -91,7 +91,7 @@ The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the probl
 ## Full Observatory port · December 7, 2026
 
 - The maintainer asked for the original Graph, Stats, and torrent feed. Codex ported the maintainer’s Go collector and Vite frontend from Observatory revision `b2a74dc`. The dashboard uses the original view implementations, styles, and WebSocket protocol. GitHub Pages still hosts the standalone lab and now links to the full dashboard.
-- Deployed a separate service and SQLite database on the Oracle VM. The 48-hour index, time-series samples, and daily rollups are populated by the new collector. The database started empty. The new service uses its own DHT identity and public hostname, with the upstream public metadata filters and the raw visitor-address log disabled.
+- Deployed a separate service and SQLite database on the Oracle VM. The 48-hour index, time-series samples, and daily rollups are populated by the new collector. The database started empty. The new service uses its own DHT identity and public hostname. It applies the upstream public metadata filters and disables the raw visitor-address log.
 - The lab’s 12 JavaScript tests, both Go test suites and vet runs, the Vite build, all 450 Observatory frontend tests, and the bundle limits passed. Four local Chromium tests covered the Ring and its live socket, Graph, Stats, and both feed formats.
 - GitHub’s shared runner measured a 60 ms best scan at one million synthetic nodes against the upstream 50 ms limit. The full suite passed on the local machine. CI excludes that fixed-time assertion and still runs the functional suite.
 - Public Chromium rendered the Ring, Graph, Stats charts, and the torrent panel. The live WebSocket delivered a frame with 456 graph nodes and 452 edges. The public JSON Feed returned nine newly indexed entries, and RSS returned HTTP 200. The boot script restarted the new service in a clean environment. All nine torrent records and the historical samples persisted across that restart.
@@ -120,3 +120,10 @@ The existing [Estudely DHT Observatory](https://dht.esdy.cc/) informed the probl
 - The hosted Lab now uses the Observatory shell and the same header component as Ring, Graph, and Stats. Search, command palette, terminal, Settings, About, and the first-visit hint come from that shared header. The active view and simulation indicator identify the Lab.
 - Desktop Chromium verified identical header controls and search-field bounds, then stepped the simulation and switched themes before returning to Graph. At 390 px, the Lab stayed below the wrapped header and Step sent two simulated queries. The standalone file opened Settings and stepped the simulation with zero HTTP requests.
 - Both JavaScript and Go suites, Go vet, the builds, and the Observatory bundle limits passed. After deployment, both public URLs referenced the verified shared assets and the health check passed. Codex used GPT‑6.2‑Sol at medium reasoning effort.
+
+## Submission review · December 8, 2026
+
+- Codex used GPT‑6.2‑Sol at high reasoning effort in T3 Code. Three parallel subagents independently reviewed the submission materials, the standalone Lab and probe, and the Observatory integration. The main agent verified the findings and made the changes.
+- Clarified how to try the Lab and which parts came from the original Observatory. Corrected the privacy copy to match aggregate traffic counting. Fixed the Guided Tours handoff from the Lab and preserved live query numbers when a hop has no known ring position. Made the simulated background’s meaning visible beside the legend and made the standalone test command portable across shells.
+- Reproduced an existing Ring Tools smoke-test failure on the unmodified submission commit. The connection status can move the entire panel when the header reflows. The test now checks the controls against their panel so it measures the halo and sound toggles directly.
+- Locally, all 462 frontend unit tests and all 48 Observatory browser tests passed, along with both Go test and vet runs, both builds, and the Observatory lint and bundle checks. Chromium opened the standalone HTML at 390 px with networking disabled. Step sent two simulated queries, the legend caption was visible, and the page made zero HTTP requests.

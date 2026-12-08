@@ -84,7 +84,7 @@ export function show(hooks: { onClose: () => void }) {
   })
 
   panel.body.replaceChildren(
-    h('p', {}, 'Read-only JSON, XML and SVG endpoints served with zero cookies; responses never contain IP addresses. Requests are kept in a 7-day server access log (see About → Privacy). Unrecognised query parameters return 400 so edge caches stay clean.'),
+    h('p', {}, 'Read-only JSON, XML and SVG endpoints serve public data without cookies or IP addresses. The application counts requests in aggregate. Unrecognised query parameters return 400 so edge caches stay clean.'),
     h('section', {},
       h('h3', {}, 'Endpoints'),
       h('div', { class: 'api-table-wrap' },

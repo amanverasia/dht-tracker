@@ -1,11 +1,11 @@
 # DHT Tracker
 
-DHT Tracker visualizes BitTorrent’s distributed hash table (DHT). The full Observatory shows live traffic on the 160-bit Ring, a peer Graph, historical Stats, and a rolling torrent feed. The standalone lookup lab lets you step through an 8-bit model of the same protocol.
+DHT Tracker visualizes BitTorrent’s distributed hash table (DHT). In the Lookup Lab, press **Step** to see how each round chooses nodes and follows referrals, then try the timeout or empty-result scenario. The live Observatory shows traffic on the 160-bit Ring, a peer Graph, historical Stats, and a rolling torrent feed.
 
 - [Open the full live Observatory](https://dht-tracker.esdy.cc/#ring)
 - [Graph](https://dht-tracker.esdy.cc/#graph) · [Stats](https://dht-tracker.esdy.cc/#stats) · [Torrent feed](https://dht-tracker.esdy.cc/#stats/torrents) · [Lookup Lab](https://dht-tracker.esdy.cc/lab)
 - [Open the standalone lab on GitHub Pages](https://amanverasia.github.io/dht-tracker/)
-- [Download the offline HTML or the Go collector](https://github.com/amanverasia/dht-tracker/releases/latest)
+- [Download the standalone Lab or Go probe](https://github.com/amanverasia/dht-tracker/releases/latest)
 - [Read the Codex Evidence Pack](docs/codex-evidence/README.md)
 
 ## Run it
@@ -30,11 +30,13 @@ go build -o bin/dhtviz ./cmd/dhtviz
 
 Open `http://127.0.0.1:8092`. Use your own HTTPS reverse proxy or tunnel for public access, and set `public_url` in the TOML to match. The collector needs outbound DNS, UDP for DHT queries, and TCP to retrieve torrent metadata. Listening on a reachable UDP port improves inbound observations. The dashboard can publish through an outbound tunnel from behind NAT.
 
+Use the built Go server to preview the hosted Lookup Lab at `/lab`. The build generates this route’s HTML and assets after Vite compiles the dashboard.
+
 **What is stored.** The full Observatory writes torrent metadata, time-series samples, and daily aggregate history to SQLite in `observatory/data`. The recent feed and searchable index cover 48 hours. The daily archive API offers up to 365 days of aggregates. Downloads of torrent contents are outside the metadata pipeline, and public responses omit peer addresses. Each deployment accumulates its own history from startup. The standalone probe keeps up to 12 recent samples in memory.
 
-## Build from source
+## Build the standalone Lab and probe
 
-Node 20+ and Go 1.23+ suffice. Both parts use their standard libraries.
+The standalone build uses Node 20+ and Go 1.23+ and has no package dependencies.
 
 ```sh
 npm test

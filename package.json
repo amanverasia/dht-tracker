@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.js",
-    "test": "node --test test/*.test.js"
+    "test": "cd test && node --test"
   },
   "engines": {
     "node": ">=20"

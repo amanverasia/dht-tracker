@@ -162,7 +162,12 @@ const showAbout = () => {
 let activeOverlay: string | undefined
 
 const showOverlay = (o: Overlay, deepLink: boolean) => {
-  const own = overlayHash(o).toLowerCase()
+  const hash = overlayHash(o)
+  if (isLab && o.kind === 'tour') {
+    location.replace('/' + hash)
+    return
+  }
+  const own = hash.toLowerCase()
   if (activeOverlay === own) return
   activeOverlay = own
   hud?.hideHint()

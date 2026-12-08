@@ -42,14 +42,15 @@
           <button type="button" id="play" class="primary">▶ Play</button>
           <button type="button" id="next" aria-label="Next round">Step ›</button>
         </div>
-        <canvas id="ring" role="application" tabindex="0" aria-labelledby="keyspace-title" aria-describedby="ring-caption"></canvas>
-        <p id="ring-caption" class="sr-only">Arrow keys inspect the 360 slices. The wave and faint lines show simulated crawl activity. Numbered markers show the selected lookup’s hops.</p>
+        <canvas id="ring" role="application" tabindex="0" aria-labelledby="keyspace-title" aria-describedby="ring-caption ring-keys"></canvas>
+        <p id="ring-keys" class="sr-only">Arrow keys inspect the 360 slices.</p>
         <div class="ring-tip" id="ring-tip" hidden></div>
         <span class="sr-only" id="ring-announcement" role="status"></span>
         <div class="ring-footer">
           <div class="legend" aria-label="Keyspace legend">
             <span><i class="swatch target"></i>Target</span><span><i class="swatch reply"></i>Replied</span><span><i class="swatch failed"></i>Timed out</span>
           </div>
+          <p id="ring-caption">Wave and faint lines show simulated traffic. Numbers mark this lookup’s queries.</p>
         </div>
       </section>
 

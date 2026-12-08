@@ -49,10 +49,11 @@ const labRingFrame = (() => {
       slices: scaleActivity(ring.activity),
       trace: {
         target: Math.floor(parseInt(report.target.slice(0, 4), 16) * SLICES / 65536),
-        hops: report.events.filter(event => isSlice(event.slice)).map(event => ({
+        hops: report.events.map((event, index) => ({
           slice: event.slice,
           ok: event.status === 'reply',
-        })),
+          queryNumber: index + 1,
+        })).filter(hop => isSlice(hop.slice)),
       },
       chords: ring.chords,
       ticks: ring.chords.map(({ b }) => ({ s: b })),

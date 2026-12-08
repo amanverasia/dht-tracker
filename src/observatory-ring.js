@@ -114,7 +114,7 @@ const observatoryRing = (() => {
         if (hop?.ok) { ctx.fillStyle = colors.blue; ctx.fill() } else { ctx.lineWidth = 1.2; ctx.stroke() }
         const [tx, ty] = pointAt(cx, cy, R - 14, sliceAngle(hop?.slice ?? 0))
         ctx.fillStyle = colors.ink
-        ctx.fillText(String(i + 1), tx, ty + 3)
+        ctx.fillText(String(hop?.queryNumber ?? i + 1), tx, ty + 3)
       })
       // The target: a ring in rust, pulsing once the path has arrived.
       const [tx, ty] = pointAt(cx, cy, R, sliceAngle(rp.trace.target))

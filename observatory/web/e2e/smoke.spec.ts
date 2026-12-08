@@ -109,6 +109,19 @@ test('Lookup Lab shares the Observatory navigation and appearance', async ({ pag
   expect(errors).toEqual([])
 })
 
+test('starts a guided tour from the Lookup Lab', async ({ page }) => {
+  await page.goto('/lab')
+  await page.getByRole('button', { name: 'Open settings' }).click()
+  await page.getByRole('tab', { name: 'Observatory' }).click()
+  await page.getByRole('link', { name: /Guided tours/ }).click()
+  await expect(page).toHaveURL(/\/#ring$/)
+  const tour = page.getByRole('region', { name: 'Guided tour walkthrough' })
+  await expect(tour).toContainText('Step 1 / 5')
+  await tour.getByRole('button', { name: /Next/ }).click()
+  await expect(page).toHaveURL(/\/#stats\/network$/)
+  await expect(tour).toContainText('Step 2 / 5')
+})
+
 test.describe('phone viewport', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 
@@ -237,20 +250,21 @@ test.describe('new views and routes', () => {
       const bodyBox = await page.locator('.ring-tools-body').boundingBox()
       expect(wb!.y + wb!.height).toBeLessThanOrEqual(bodyBox!.y + 1)
     }
-    const haloBefore = await haloBtn.boundingBox()
-    const soundBefore = await soundBtn.boundingBox()
+    // The connection status can reflow the header and move Ring tools as a
+    // unit. Measure whether the toggles move within the panel itself.
+    const toggleBounds = () => page.locator('.ring-tools-body').evaluate(panel => {
+      const origin = panel.getBoundingClientRect()
+      return Array.from(panel.querySelectorAll('.ring-toggle'), button => {
+        const { x, y, width, height } = button.getBoundingClientRect()
+        return { x: x - origin.x, y: y - origin.y, width, height }
+      })
+    })
+    const before = await toggleBounds()
     await haloBtn.click()
     await expect(haloBtn).toHaveAttribute('aria-pressed', 'true')
     await soundBtn.click()
     await expect(soundBtn).toHaveAttribute('aria-pressed', 'true')
-    const haloAfter = await haloBtn.boundingBox()
-    const soundAfter = await soundBtn.boundingBox()
-    for (const [before, after] of [[haloBefore, haloAfter], [soundBefore, soundAfter]] as const) {
-      expect(Math.abs(before!.x - after!.x)).toBeLessThanOrEqual(0.5)
-      expect(Math.abs(before!.y - after!.y)).toBeLessThanOrEqual(0.5)
-      expect(Math.abs(before!.width - after!.width)).toBeLessThanOrEqual(0.5)
-      expect(Math.abs(before!.height - after!.height)).toBeLessThanOrEqual(0.5)
-    }
+    expect(await toggleBounds()).toEqual(before)
     await expect(page.locator('.ring-sound-row select[aria-label="Sound mode"]')).toBeVisible()
     await page.getByRole('button', { name: /replay a lookup/ }).click()
     await expect(page.locator('.ring-out').nth(1)).toContainText(/No lookup has finished yet|toward slice/, { timeout: 15_000 })
